@@ -123,6 +123,22 @@ test("ships the Hip Reduction Simulator model as a lazy, touch-friendly interact
   assert.ok(model.size > 1_000_000);
 });
 
+test("uses the supplied GLB models as lazy project-cover previews", async () => {
+  const [page, cover] = await Promise.all([
+    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/project-model-cover.tsx", import.meta.url), "utf8"),
+  ]);
+  assert.match(page, /ProjectModelCover/);
+  assert.match(page, /hip-reduction-simulator/);
+  assert.match(page, /somepen/);
+  assert.match(cover, /IntersectionObserver/);
+  assert.match(cover, /DRACOLoader/);
+  assert.match(cover, /prefers-reduced-motion/);
+  assert.match(cover, /somepen-v2\.glb/);
+  assert.match(cover, /hip-dislocation-simulator-dark-canopy-studio\.glb/);
+  assert.match(cover, /trio-model-tag/);
+});
+
 test("keeps exactly eleven unique project records", async () => {
   const projectData = await readFile(new URL("../app/projects-data.ts", import.meta.url), "utf8");
   const ids = [...projectData.matchAll(/\{ id:"([^"]+)"/g)].map((match) => match[1]);

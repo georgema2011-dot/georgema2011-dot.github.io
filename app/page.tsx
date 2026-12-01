@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { PhotoOrbit, type OrbitPhoto } from "./photo-orbit";
 import { projects } from "./projects-data";
+import { ProjectModelCover, type ModelCoverId } from "./project-model-cover";
 
 const archiveFiles=[
  "archive-gm-1-2.webp","archive-gm-1-3.webp","archive-gm-1.webp","archive-gm-10-2.webp","archive-gm-10.webp","archive-gm-11-2.webp","archive-gm-11.webp","archive-gm-12-2.webp","archive-gm-12.webp","archive-gm-13-2.webp","archive-gm-13.webp","archive-gm-14-2.webp","archive-gm-14.webp","archive-gm-15-2.webp","archive-gm-15.webp","archive-gm-17.webp","archive-gm-18.webp","archive-gm-2-2.webp","archive-gm-2-3.webp","archive-gm-2.webp","archive-gm-3-2.webp","archive-gm-3-3.webp","archive-gm-3.webp","archive-gm-4-2.webp","archive-gm-4-3.webp","archive-gm-4.webp","archive-gm-5-2.webp","archive-gm-5-3.webp","archive-gm-5.webp","archive-gm-6-2.webp","archive-gm-6-3.webp","archive-gm-6.webp","archive-gm-7-2.webp","archive-gm-7-3.webp","archive-gm-7.webp","archive-gm-8-2.webp","archive-gm-8-3.webp","archive-gm-8.webp","archive-gm-9-2.webp","archive-gm-9.webp","archive-gm-chunartboard-11.webp","archive-gm-chunartboard-12.webp","archive-gm-chunartboard-3.webp","archive-gm-chunartboard-5.webp","archive-gm-chunartboard-6.webp","archive-gm-chunartboard-8.webp","archive-gm-chunartboard-9.webp"
@@ -19,14 +20,15 @@ const photographs:OrbitPhoto[]=[
 function Label({children}:{children:React.ReactNode}){return <p className="label">{children}</p>}
 
 const previews = [
- { id: "japandi", label: "Interior design", title: "Japandi Retreat", alt: "Filtered light across a timber-lined compact bedroom" },
+ { id: "hip-reduction-simulator", label: "Healthcare product", title: "Hip Reduction Simulator", alt: "Physical hip-reduction training simulator with lower limb model and resistance mechanism" },
  { id: "somepen", label: "Industrial design", title: "SOMEPEN", alt: "A transparent four-colour pen worn around a finger" },
  { id: "visual-bridge", label: "Spatial computing", title: "Visual Bridge", alt: "A layered knee model with floating anatomy controls" },
+ { id: "japandi", label: "Interior design", title: "Japandi Retreat", alt: "Filtered light across a timber-lined compact bedroom" },
  { id: "sca-lab", label: "Spatial + interaction design", title: "SCA-Lab", alt: "Interior rendering of the SCA-Lab viewing and control area overlooking the track" },
- { id: "hip-reduction-simulator", label: "Healthcare product", title: "Hip Reduction Simulator", alt: "Physical hip-reduction training simulator with lower limb model and resistance mechanism" },
 ];
-const gallery = [...previews.slice(0,3).map(preview => projects.find(item => item.id === preview.id)!),
- ...projects.filter(item => !previews.slice(0,3).some(preview => preview.id === item.id))];
+const gallery = [...previews.map(preview => projects.find(item => item.id === preview.id)!),
+ ...projects.filter(item => !previews.some(preview => preview.id === item.id))];
+const modelCoverIds = new Set<ModelCoverId>(["somepen", "hip-reduction-simulator"]);
 
 function HeroSlideshow(){
  const [start,setStart] = useState(0);
@@ -55,8 +57,9 @@ function HeroSlideshow(){
    {[0,1,2].map(offset => {
     const item = gallery[(start + offset) % gallery.length];
     const preview = previews.find(entry => entry.id === item.id);
-    return <a href={`/projects/${item.id}/`} key={item.id}>
-     <img src={preview ? `/projects/${item.id}/preview.webp` : item.boards[0].src} alt={preview?.alt ?? item.boards[0].alt}/>
+    const usesModelCover = modelCoverIds.has(item.id as ModelCoverId);
+    return <a className={`trio-card ${offset===0 ? "trio-card-active" : ""}`} href={`/projects/${item.id}/`} key={item.id}>
+     {usesModelCover ? <ProjectModelCover projectId={item.id as ModelCoverId} fallbackSrc={`/projects/${item.id}/preview.webp`} alt={preview?.alt ?? item.boards[0].alt} active={offset===0}/> : <div className="trio-cover"><img src={preview ? `/projects/${item.id}/preview.webp` : item.boards[0].src} alt={preview?.alt ?? item.boards[0].alt}/></div>}
      <small>{preview?.label ?? item.discipline}</small><strong>{preview?.title ?? item.title}</strong>
     </a>;
    })}

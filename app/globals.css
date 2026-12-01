@@ -102,7 +102,16 @@
 .trio-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
 .trio-grid a { display:flex; flex-direction:column; padding:clamp(8px,1.25vw,20px); border-right:var(--rule); gap:6px }
 .trio-grid a:last-child { border-right:0 }
-.trio-grid img { display:block; width:100%; aspect-ratio:1.52; object-fit:cover; background:#eee }
+.trio-cover{position:relative;width:100%;aspect-ratio:1.52;overflow:hidden;background:#eee;isolation:isolate}
+.trio-cover img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:#eee}
+.trio-cover-somepen,.trio-cover-hip-reduction-simulator{background:#20211f}
+.trio-cover-hip-reduction-simulator{background:#181b1f}
+.trio-model-canvas{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .5s var(--ease)}
+.trio-model-canvas canvas{display:block;width:100%;height:100%}
+.trio-cover.is-model-ready .trio-model-canvas{opacity:1}
+.trio-model-tag{position:absolute;z-index:2;top:10px;left:10px;padding:5px 7px;border:1px dotted rgb(255 255 255 / .7);color:#fff;font-family:var(--condensed);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;pointer-events:none}
+.trio-card-active .trio-cover{animation:trio-cover-settle .72s var(--ease) both}
+@keyframes trio-cover-settle{from{opacity:.3;transform:translateY(10px)}to{opacity:1;transform:none}}
 .trio-grid small,.trio-nav a { font-family:var(--condensed); letter-spacing:.1em; text-transform:uppercase }
 .trio-grid small { margin-top:6px }
 .trio-grid strong { font-size:clamp(1.1rem,2.3vw,2.25rem); line-height:1.1 }
@@ -115,7 +124,7 @@
 @media(max-width:620px){
  .trio-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
  .trio-grid a:first-child { grid-column:1/-1; border-right:0; border-bottom:var(--rule) }
- .trio-grid a:first-child img { aspect-ratio:2.35 }
+ .trio-grid a:first-child .trio-cover { aspect-ratio:2.35 }
  .trio-grid small { font-size:.67rem }
 }
 

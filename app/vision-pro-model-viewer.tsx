@@ -1,14 +1,36 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useRef, useState } from "react";
 
-const MODEL_URL = "/projects/visual-bridge/knee-anatomy.glb";
-const USDZ_URL = "/projects/visual-bridge/knee-anatomy.usdz";
+type ModelId = "torn" | "rebuilt";
+
+type ModelOption = {
+  label: string;
+  name: string;
+  detail: string;
+  url: string;
+};
+
+const models: Record<ModelId, ModelOption> = {
+  torn: {
+    label: "01 / Torn ACL",
+    name: "Torn ACL",
+    detail: "Injury state / anatomy study",
+    url: "/projects/visual-bridge/acl-torn-web.glb",
+  },
+  rebuilt: {
+    label: "02 / Rebuilt ACL",
+    name: "Rebuilt ACL",
+    detail: "Reconstruction state / anatomy study",
+    url: "/projects/visual-bridge/acl-rebuilt-web.glb",
+  },
+};
 
 export function VisionProModelViewer() {
   const stage = useRef<HTMLDivElement>(null);
+  const [modelId, setModelId] = useState<ModelId>("torn");
   const [status, setStatus] = useState("");
+  const selectedModel = models[modelId];
 
   useEffect(() => {
     const host = stage.current;
@@ -17,15 +39,17 @@ export function VisionProModelViewer() {
     let active = true;
     let started = false;
     let disposeScene = () => {};
+    setStatus("");
 
     const loadModel = async () => {
       if (started) return;
       started = true;
 
       try {
-        const [THREE, { GLTFLoader }, { OrbitControls }, { RoomEnvironment }] = await Promise.all([
+        const [THREE, { GLTFLoader }, { DRACOLoader }, { OrbitControls }, { RoomEnvironment }] = await Promise.all([
           import("three"),
           import("three/examples/jsm/loaders/GLTFLoader.js"),
+          import("three/examples/jsm/loaders/DRACOLoader.js"),
           import("three/examples/jsm/controls/OrbitControls.js"),
           import("three/examples/jsm/environments/RoomEnvironment.js"),
         ]);
@@ -33,9 +57,9 @@ export function VisionProModelViewer() {
 
         const canvas = document.createElement("canvas");
         canvas.tabIndex = 0;
-        canvas.setAttribute("aria-label", "Interactive three-dimensional healthy knee anatomy model");
+        canvas.setAttribute("aria-label", `Interactive three-dimensional ${selectedModel.name} model`);
         canvas.setAttribute("aria-describedby", "vision-model-instructions");
-        host.append(canvas);
+        host.replaceChildren(canvas);
 
         const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: true, powerPreference: "high-performance" });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
@@ -64,13 +88,17 @@ export function VisionProModelViewer() {
         keyLight.position.set(4, 6, 5);
         scene.add(keyLight, new THREE.HemisphereLight(0xffffff, 0x8c928d, 1.1));
 
+        const draco = new DRACOLoader();
+        draco.setDecoderPath("/draco/");
         const loader = new GLTFLoader();
-        const gltf = await loader.loadAsync(MODEL_URL);
+        loader.setDRACOLoader(draco);
+        const gltf = await loader.loadAsync(selectedModel.url);
         if (!active) {
           gltf.scene.traverse((item) => {
             if (item instanceof THREE.Mesh) item.geometry.dispose();
           });
           renderer.dispose();
+          draco.dispose();
           canvas.remove();
           return;
         }
@@ -226,11 +254,12 @@ export function VisionProModelViewer() {
           });
           scene.environment?.dispose();
           renderer.dispose();
+          draco.dispose();
           canvas.remove();
         };
       } catch {
         if (!active) return;
-        setStatus("The interactive preview could not load. The native model is still available below.");
+        setStatus(`The ${selectedModel.name} preview could not load. The project boards below remain available.`);
       }
     };
 
@@ -246,20 +275,20 @@ export function VisionProModelViewer() {
       observer.disconnect();
       disposeScene();
     };
-  }, []);
+  }, [modelId, selectedModel]);
 
   return <section className="vision-model" aria-labelledby="vision-model-title">
     <div className="vision-model-copy">
-      <p className="label">Interactive anatomy model</p>
-      <h2 id="vision-model-title">Start with the whole knee.</h2>
-      <p>This healthy-knee anatomy reference makes the project’s spatial learning goal tangible before the app flow begins. It is an educational visualisation, not a diagnostic tool.</p>
-      <div className="vision-model-actions">
-        <a className="deck-link" href={USDZ_URL} rel="ar">Open native USDZ ↗<img src="/projects/visual-bridge/page-07.webp" alt="" width={1} height={1} /></a>
+      <p className="label">Interactive anatomy models</p>
+      <h2 id="vision-model-title">See injury and reconstruction.</h2>
+      <p>Two of George Ma’s ACL study models bring the Visual Bridge journey into the same spatial frame: first the injury, then the reconstructed state. They are educational visualisations, not diagnostic tools.</p>
+      <div className="vision-model-options" role="group" aria-label="Choose an ACL anatomy model">
+        {(Object.keys(models) as ModelId[]).map((id) => <button className="vision-model-option" type="button" key={id} aria-pressed={modelId === id} onClick={() => setModelId(id)}>{models[id].label}</button>)}
       </div>
-      <p className="vision-model-credit">Knee Anatomy by <a href="https://sketchfab.com/3d-models/knee-anatomy-bd50aacad58b488ea80ed973b4874a08" target="_blank" rel="noreferrer">ARLOOPA</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Adapted for browser preview from the supplied USDZ.</p>
+      <p className="vision-model-selection" aria-live="polite"><strong>{selectedModel.name}</strong><span>{selectedModel.detail}</span></p>
       <p className="vision-model-instructions" id="vision-model-instructions">Drag to orbit. Scroll or pinch to zoom. Arrow keys rotate. Home or double-click resets.</p>
     </div>
-    <div className="vision-model-stage" ref={stage} role="group" aria-label="Interactive healthy knee anatomy model viewer">
+    <div className="vision-model-stage" ref={stage} role="group" aria-label={`Interactive ${selectedModel.name} model viewer`}>
       {status && <p className="vision-model-status" role="status">{status}</p>}
     </div>
   </section>;

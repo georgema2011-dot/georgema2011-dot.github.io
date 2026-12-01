@@ -233,12 +233,13 @@ body h1, body h2, body h3, body .hero-copy h1,
 .vision-model-copy{display:flex;min-height:580px;flex-direction:column;align-items:flex-start;padding:var(--cell);border-right:var(--rule)}
 .vision-model-copy h2{max-width:9ch;margin:40px 0 28px;font-size:clamp(2.8rem,5vw,5.6rem);line-height:.9}
 .vision-model-copy>p:not(.label){max-width:35ch;margin:0;font-size:1rem;font-weight:300;line-height:1.55}
-.vision-model-actions{display:flex;gap:10px;margin-top:28px}
-.vision-model-actions .deck-link{position:relative;display:flex;align-items:center;margin:0;border:var(--hairline);padding:11px 14px;font-family:var(--condensed);font-size:.7rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;transition:background .2s ease,color .2s ease}
-.vision-model-actions .deck-link:hover,.vision-model-actions .deck-link:focus-visible{background:var(--ink);color:var(--paper);outline:0}
-.vision-model-actions .deck-link img{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
-.vision-model-credit{margin-top:22px!important;padding-top:18px;border-top:var(--hairline);font-size:.84rem!important;line-height:1.45!important}
-.vision-model-credit a{text-decoration:underline;text-underline-offset:3px}
+.vision-model-options{display:flex;width:100%;margin-top:28px;border-top:var(--hairline);border-bottom:var(--hairline)}
+.vision-model-option{flex:1;min-height:52px;padding:10px 12px;border:0;border-right:var(--hairline);background:transparent;color:var(--ink);font-family:var(--condensed);font-size:.68rem;font-weight:600;letter-spacing:.1em;text-align:left;text-transform:uppercase;cursor:pointer;transition:background .2s ease,color .2s ease}
+.vision-model-option:last-child{border-right:0}
+.vision-model-option:hover,.vision-model-option:focus-visible,.vision-model-option[aria-pressed="true"]{background:var(--ink);color:var(--paper);outline:0}
+.vision-model-selection{display:flex;justify-content:space-between;width:100%;gap:16px;margin:22px 0 0!important;font-family:var(--condensed);font-size:.76rem!important;font-weight:400!important;letter-spacing:.08em;line-height:1.35!important;text-transform:uppercase}
+.vision-model-selection strong{font-weight:700}
+.vision-model-selection span{text-align:right;opacity:.72}
 .vision-model-instructions{margin-top:auto!important;padding-top:26px;border-top:var(--hairline);font-family:var(--condensed);font-size:.76rem!important;font-weight:400!important;letter-spacing:.08em;text-transform:uppercase}
 .vision-model-stage{position:relative;height:580px;min-height:580px;overflow:hidden;background:#e8ebe9}
 .vision-model-stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:none}
@@ -246,4 +247,4 @@ body h1, body h2, body h3, body .hero-copy h1,
 .vision-model-stage canvas:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
 .vision-model-status{position:absolute;z-index:1;inset:auto 18px 18px 18px;max-width:34ch;margin:0;padding:10px 12px;background:rgb(255 255 252 / .9);border:var(--hairline);color:var(--ink);font-family:var(--body);font-size:.875rem;line-height:1.4}
 @media(max-width:900px){.vision-model{grid-template-columns:1fr}.vision-model-copy{min-height:0;border-right:0;border-bottom:var(--rule)}.vision-model-stage{height:520px;min-height:520px}}
-@media(max-width:620px){.vision-model-copy{padding:20px}.vision-model-copy h2{margin:28px 0 20px}.vision-model-actions{margin-top:22px}.vision-model-actions .deck-link{min-height:46px}.vision-model-instructions{margin-top:28px!important}.vision-model-stage{height:420px;min-height:420px}.vision-model-status{inset:auto 14px 14px 14px;font-size:.82rem}}
+@media(max-width:620px){.vision-model-copy{padding:20px}.vision-model-copy h2{margin:28px 0 20px}.vision-model-options{margin-top:22px}.vision-model-option{min-height:48px;padding:8px;font-size:.62rem}.vision-model-selection{display:block;margin-top:18px!important}.vision-model-selection span{display:block;margin-top:6px;text-align:left}.vision-model-instructions{margin-top:28px!important}.vision-model-stage{height:420px;min-height:420px}.vision-model-status{inset:auto 14px 14px 14px;font-size:.82rem}}

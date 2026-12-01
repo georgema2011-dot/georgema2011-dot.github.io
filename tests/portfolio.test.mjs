@@ -83,10 +83,10 @@ test("keeps the portfolio semantic, responsive and image-led", async () => {
   assert.match(bridgeHtml, /ACL Visualisation through the Visio Pro/);
   assert.match(bridgeHtml, /https:\/\/youtu.be\/hFE74-Hjoec/);
   assert.match(bridgeHtml, /Academic prototype/);
-  assert.match(bridgeHtml, /Interactive anatomy model/);
-  assert.match(bridgeHtml, /Knee Anatomy by/);
-  assert.match(bridgeHtml, /licensed under/);
-  assert.match(bridgeHtml, /knee-anatomy\.usdz/);
+  assert.match(bridgeHtml, /Interactive anatomy models/);
+  assert.match(bridgeHtml, /Torn ACL/);
+  assert.match(bridgeHtml, /Rebuilt ACL/);
+  assert.doesNotMatch(bridgeHtml, /ARLOOPA|Knee Anatomy by/);
   assert.equal((bridgeHtml.match(/class="board-view"/g) ?? []).length, 6);
   assert.match(css, /grid-template-columns:repeat\(12/);
   assert.match(css, /@media\(max-width:620px\)/);
@@ -128,22 +128,23 @@ test("ships the Hip Reduction Simulator model as a lazy, touch-friendly interact
   assert.ok(model.size > 1_000_000);
 });
 
-test("ships the licensed knee anatomy model as a lazy Visual Bridge preview", async () => {
+test("ships George's ACL models as lazy Visual Bridge previews", async () => {
   const viewer = await readFile(new URL("../app/vision-pro-model-viewer.tsx", import.meta.url), "utf8");
-  const [model, nativeModel] = await Promise.all([
-    stat(new URL("../public/projects/visual-bridge/knee-anatomy.glb", import.meta.url)),
-    stat(new URL("../public/projects/visual-bridge/knee-anatomy.usdz", import.meta.url)),
+  const [tornModel, rebuiltModel] = await Promise.all([
+    stat(new URL("../public/projects/visual-bridge/acl-torn-web.glb", import.meta.url)),
+    stat(new URL("../public/projects/visual-bridge/acl-rebuilt-web.glb", import.meta.url)),
   ]);
   assert.match(viewer, /IntersectionObserver/);
   assert.match(viewer, /OrbitControls/);
-  assert.match(viewer, /knee-anatomy\.glb/);
-  assert.match(viewer, /knee-anatomy\.usdz/);
+  assert.match(viewer, /DRACOLoader/);
+  assert.match(viewer, /acl-torn-web\.glb/);
+  assert.match(viewer, /acl-rebuilt-web\.glb/);
   assert.match(viewer, /prefers-reduced-motion/);
   assert.match(viewer, /ArrowLeft/);
-  assert.match(viewer, /CC BY 4\.0/);
-  assert.doesNotMatch(viewer, /ACL Rebuilt|Torn ACL/);
-  assert.ok(model.size > 1_000_000);
-  assert.ok(nativeModel.size > 1_000_000);
+  assert.match(viewer, /aria-pressed/);
+  assert.doesNotMatch(viewer, /ARLOOPA|knee-anatomy/);
+  assert.ok(tornModel.size > 1_000_000);
+  assert.ok(rebuiltModel.size > 1_000_000);
 });
 
 test("uses the supplied GLB models as lazy project-cover previews", async () => {

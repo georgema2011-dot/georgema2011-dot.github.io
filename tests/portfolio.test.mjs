@@ -50,6 +50,7 @@ test("keeps the portfolio semantic, responsive and image-led", async () => {
   assert.match(await (await render()).text(), /aria-roledescription="carousel"/);
   assert.match(page, /Pause project carousel/);
   assert.match(page, /\),8000\)/);
+  assert.match(page, /String\(index\+1\)\.padStart\(2,"0"\)/);
   assert.match(orbit, /Pause orbit/);
   assert.match(orbit, /aria-modal="true"/);
   const projectResponse = await renderPath("/projects/japandi");

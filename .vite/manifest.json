@@ -69,7 +69,7 @@
     ]
   },
   "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_7226e7a02af70088ff6dcd3c3cbc63e0/node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "_next/static/chunks/layout-segment-context-DTgmF-Oi.js",
+    "file": "_next/static/chunks/layout-segment-context-DoOZolFp.js",
     "name": "layout-segment-context",
     "src": "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_7226e7a02af70088ff6dcd3c3cbc63e0/node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -101,7 +101,7 @@
     ]
   },
   "app/hip-reduction-model-viewer.tsx": {
-    "file": "_next/static/chunks/hip-reduction-model-viewer-D6ziF5dm.js",
+    "file": "_next/static/chunks/hip-reduction-model-viewer-DO10iNmC.js",
     "name": "hip-reduction-model-viewer",
     "src": "app/hip-reduction-model-viewer.tsx",
     "isDynamicEntry": true,
@@ -119,7 +119,7 @@
     ]
   },
   "app/page.tsx": {
-    "file": "_next/static/chunks/page-BqjW3w9m.js",
+    "file": "_next/static/chunks/page-9tA96pcs.js",
     "name": "page",
     "src": "app/page.tsx",
     "isDynamicEntry": true,
@@ -137,7 +137,7 @@
     ]
   },
   "app/somepen-model-viewer.tsx": {
-    "file": "_next/static/chunks/somepen-model-viewer-BAs34Oka.js",
+    "file": "_next/static/chunks/somepen-model-viewer-DwEP8OlD.js",
     "name": "somepen-model-viewer",
     "src": "app/somepen-model-viewer.tsx",
     "isDynamicEntry": true,
@@ -164,7 +164,7 @@
     ]
   },
   "app/vision-pro-model-viewer.tsx": {
-    "file": "_next/static/chunks/vision-pro-model-viewer-JADzgZCn.js",
+    "file": "_next/static/chunks/vision-pro-model-viewer-DrDj0h89.js",
     "name": "vision-pro-model-viewer",
     "src": "app/vision-pro-model-viewer.tsx",
     "isDynamicEntry": true,
@@ -176,12 +176,13 @@
     "dynamicImports": [
       "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js",
       "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/DRACOLoader.js",
       "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/controls/OrbitControls.js",
       "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/environments/RoomEnvironment.js"
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "_next/static/chunks/index-CufsCTR8.js",
+    "file": "_next/static/chunks/index-BiL10v1n.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,

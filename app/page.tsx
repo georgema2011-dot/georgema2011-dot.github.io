@@ -29,6 +29,7 @@ const previews = [
 const gallery = [...previews.map(preview => projects.find(item => item.id === preview.id)!),
  ...projects.filter(item => !previews.some(preview => preview.id === item.id))];
 const modelCoverIds = new Set<ModelCoverId>(["somepen", "hip-reduction-simulator"]);
+const projectOpenDuration = 500;
 
 function HeroSlideshow(){
  const [start,setStart] = useState(0);
@@ -69,9 +70,10 @@ function HeroSlideshow(){
      if(departingProject)return;
      setPaused(true);
      setDepartingProject(item.id);
-     departureTimer.current=window.setTimeout(()=>window.location.assign(`/projects/${item.id}/`),460);
+     departureTimer.current=window.setTimeout(()=>window.location.assign(`/projects/${item.id}/`),projectOpenDuration);
     }}>
      {usesModelCover ? <ProjectModelCover projectId={item.id as ModelCoverId} fallbackSrc={`/projects/${item.id}/preview.webp`} alt={preview?.alt ?? item.boards[0].alt} active={offset===0} departing={isDeparting}/> : <div className="trio-cover"><img src={preview ? `/projects/${item.id}/preview.webp` : item.boards[0].src} alt={preview?.alt ?? item.boards[0].alt}/></div>}
+     {isDeparting&&<span className="trio-opening" aria-hidden="true">Opening project ↗</span>}
      <small>{preview?.label ?? item.discipline}</small><strong>{preview?.title ?? item.title}</strong>
     </a>;
    })}

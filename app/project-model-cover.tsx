@@ -175,15 +175,15 @@ export function ProjectModelCover({ projectId, fallbackSrc, alt, active, departi
         let responsiveDistance = baseDistance;
         const render = () => renderer.render(scene, camera);
         const applyCamera = (departureProgress = 0) => {
-          camera.position.copy(basePosition).normalize().multiplyScalar(responsiveDistance * (1 - departureProgress * 0.2));
-          camera.lookAt(0, size.y * departureProgress * 0.04, 0);
+          camera.position.copy(basePosition).normalize().multiplyScalar(responsiveDistance * (1 - departureProgress * 0.35));
+          camera.lookAt(0, size.y * departureProgress * 0.06, 0);
         };
         const frameModel = (elapsed: number, departureProgress = 0) => {
           const entrance = Math.min(elapsed / 1.1, 1);
           const easedEntrance = 1 - Math.pow(1 - entrance, 3);
           const loopTime = Math.max(0, elapsed - 1.1);
-          turntable.rotation.y = config.restYaw + config.entryYaw * (1 - easedEntrance) + Math.sin(loopTime * 0.36) * config.sway + departureProgress * 0.1;
-          turntable.position.y = Math.sin(loopTime * 0.72) * size.y * 0.006 + departureProgress * size.y * 0.012;
+          turntable.rotation.y = config.restYaw + config.entryYaw * (1 - easedEntrance) + Math.sin(loopTime * 0.36) * config.sway + departureProgress * 0.16;
+          turntable.position.y = Math.sin(loopTime * 0.72) * size.y * 0.006 + departureProgress * size.y * 0.02;
         };
         const fitView = () => {
           const rect = host.getBoundingClientRect();
@@ -196,7 +196,7 @@ export function ProjectModelCover({ projectId, fallbackSrc, alt, active, departi
         const getDepartureProgress = (frameTime: number) => {
           const departureStart = departureStartedAt.current;
           if (!departureStart) return 0;
-          const progress = Math.min(Math.max((frameTime - departureStart) / 460, 0), 1);
+          const progress = Math.min(Math.max((frameTime - departureStart) / 500, 0), 1);
           return progress * progress;
         };
         const shouldAnimate = () => motionEnabled && isVisible && document.visibilityState === "visible";

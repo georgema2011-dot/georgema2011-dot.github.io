@@ -139,7 +139,6 @@ test("uses the supplied GLB models as lazy project-cover previews", async () => 
   assert.match(cover, /trio-model-tag/);
   assert.match(page, /trio-card-departing/);
   assert.match(page, /window\.location\.assign/);
-  assert.match(page, /Opening project/);
   assert.match(cover, /departureStartedAt/);
   assert.match(cover, /applyCamera/);
 });

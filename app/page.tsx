@@ -73,7 +73,6 @@ function HeroSlideshow(){
      departureTimer.current=window.setTimeout(()=>window.location.assign(`/projects/${item.id}/`),projectOpenDuration);
     }}>
      {usesModelCover ? <ProjectModelCover projectId={item.id as ModelCoverId} fallbackSrc={`/projects/${item.id}/preview.webp`} alt={preview?.alt ?? item.boards[0].alt} active={offset===0} departing={isDeparting}/> : <div className="trio-cover"><img src={preview ? `/projects/${item.id}/preview.webp` : item.boards[0].src} alt={preview?.alt ?? item.boards[0].alt}/></div>}
-     {isDeparting&&<span className="trio-opening" aria-hidden="true">Opening project ↗</span>}
      <small>{preview?.label ?? item.discipline}</small><strong>{preview?.title ?? item.title}</strong>
     </a>;
    })}

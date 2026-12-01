@@ -6,6 +6,7 @@ import { boardDimensions } from "../../board-dimensions";
 import { BoardImage } from "../../board-image";
 import { HipReductionModelViewer } from "../../hip-reduction-model-viewer";
 import { SomepenModelViewer } from "../../somepen-model-viewer";
+import { VisionProModelViewer } from "../../vision-pro-model-viewer";
 
 export function generateStaticParams() {
   return projects.map(({ id }) => ({ id }));
@@ -66,6 +67,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       </section>}
       {project.id === "hip-reduction-simulator" && <HipReductionModelViewer/>}
       {project.id === "somepen" && <SomepenModelViewer/>}
+      {project.id === "visual-bridge" && <VisionProModelViewer/>}
       <div className={`board-grid ${project.boards.length > 3 ? "board-grid-many" : `board-grid-${project.boards.length}`}`}>
         {project.boards.map((board, boardIndex) => <figure className={`board board-${boardIndex + 1}`} key={board.src}>
           <BoardImage src={board.src} alt={board.alt} caption={board.caption} width={boardDimensions[board.src].width} height={boardDimensions[board.src].height} eager={boardIndex===0}/>

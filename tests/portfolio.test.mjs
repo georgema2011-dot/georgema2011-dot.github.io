@@ -141,7 +141,9 @@ test("ships George's ACL models as lazy Visual Bridge previews", async () => {
   assert.match(viewer, /acl-rebuilt-web\.glb/);
   assert.match(viewer, /prefers-reduced-motion/);
   assert.match(viewer, /ArrowLeft/);
-  assert.match(viewer, /aria-pressed/);
+  assert.match(viewer, /vision-model-comparison/);
+  assert.match(viewer, /Side-by-side ACL anatomy comparison/);
+  assert.match(viewer, /Compare injury and reconstruction/);
   assert.doesNotMatch(viewer, /ARLOOPA|knee-anatomy/);
   assert.ok(tornModel.size > 1_000_000);
   assert.ok(rebuiltModel.size > 1_000_000);

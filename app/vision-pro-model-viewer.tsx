@@ -5,32 +5,33 @@ import { useEffect, useRef, useState } from "react";
 type ModelId = "torn" | "rebuilt";
 
 type ModelOption = {
+  id: ModelId;
   label: string;
   name: string;
   detail: string;
   url: string;
 };
 
-const models: Record<ModelId, ModelOption> = {
-  torn: {
+const models: readonly ModelOption[] = [
+  {
+    id: "torn",
     label: "01 / Torn ACL",
     name: "Torn ACL",
     detail: "Injury state / anatomy study",
     url: "/projects/visual-bridge/acl-torn-web.glb",
   },
-  rebuilt: {
+  {
+    id: "rebuilt",
     label: "02 / Rebuilt ACL",
     name: "Rebuilt ACL",
     detail: "Reconstruction state / anatomy study",
     url: "/projects/visual-bridge/acl-rebuilt-web.glb",
   },
-};
+];
 
-export function VisionProModelViewer() {
+function AnatomyModelStage({ model }: { model: ModelOption }) {
   const stage = useRef<HTMLDivElement>(null);
-  const [modelId, setModelId] = useState<ModelId>("torn");
   const [status, setStatus] = useState("");
-  const selectedModel = models[modelId];
 
   useEffect(() => {
     const host = stage.current;
@@ -57,12 +58,12 @@ export function VisionProModelViewer() {
 
         const canvas = document.createElement("canvas");
         canvas.tabIndex = 0;
-        canvas.setAttribute("aria-label", `Interactive three-dimensional ${selectedModel.name} model`);
+        canvas.setAttribute("aria-label", `Interactive three-dimensional ${model.name} model`);
         canvas.setAttribute("aria-describedby", "vision-model-instructions");
         host.replaceChildren(canvas);
 
         const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: true, powerPreference: "high-performance" });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.35));
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.AgXToneMapping;
         renderer.toneMappingExposure = 1.05;
@@ -92,7 +93,7 @@ export function VisionProModelViewer() {
         draco.setDecoderPath("/draco/");
         const loader = new GLTFLoader();
         loader.setDRACOLoader(draco);
-        const gltf = await loader.loadAsync(selectedModel.url);
+        const gltf = await loader.loadAsync(model.url);
         if (!active) {
           gltf.scene.traverse((item) => {
             if (item instanceof THREE.Mesh) item.geometry.dispose();
@@ -103,13 +104,13 @@ export function VisionProModelViewer() {
           return;
         }
 
-        const model = gltf.scene;
-        const bounds = new THREE.Box3().setFromObject(model);
+        const modelScene = gltf.scene;
+        const bounds = new THREE.Box3().setFromObject(modelScene);
         const centre = bounds.getCenter(new THREE.Vector3());
         const size = bounds.getSize(new THREE.Vector3());
-        model.position.sub(centre);
-        model.updateMatrixWorld(true);
-        model.traverse((item) => {
+        modelScene.position.sub(centre);
+        modelScene.updateMatrixWorld(true);
+        modelScene.traverse((item) => {
           if (item instanceof THREE.Mesh) {
             item.castShadow = false;
             item.receiveShadow = false;
@@ -117,17 +118,17 @@ export function VisionProModelViewer() {
         });
 
         const turntable = new THREE.Group();
-        turntable.add(model);
+        turntable.add(modelScene);
         scene.add(turntable);
         const frameSize = Math.max(size.x, size.y, size.z);
-        const baseDistance = Math.max(frameSize * 1.72, 1.4);
+        const baseDistance = Math.max(frameSize * 1.76, 1.4);
         const baseVector = new THREE.Vector3(0.92, 0.38, 1).normalize();
         camera.far = Math.max(25, baseDistance * 5);
         camera.updateProjectionMatrix();
 
         let animationFrame = 0;
         let resumeTimer = 0;
-        let sectionInView = true;
+        let stageInView = true;
         let previousFrameTime = 0;
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
         let motionEnabled = !reducedMotion.matches;
@@ -145,13 +146,13 @@ export function VisionProModelViewer() {
           controls.update();
           render();
         };
-        const shouldAnimate = () => motionEnabled && sectionInView && document.visibilityState === "visible";
+        const shouldAnimate = () => motionEnabled && stageInView && document.visibilityState === "visible";
         const animate = (frameTime: number) => {
           animationFrame = 0;
           if (!shouldAnimate()) return;
           const frameDelta = previousFrameTime ? Math.min((frameTime - previousFrameTime) / 1000, 0.05) : 0;
           previousFrameTime = frameTime;
-          turntable.rotation.y = (turntable.rotation.y + frameDelta * 0.14) % (Math.PI * 2);
+          turntable.rotation.y = (turntable.rotation.y + frameDelta * 0.1) % (Math.PI * 2);
           controls.update();
           render();
           animationFrame = requestAnimationFrame(animate);
@@ -205,7 +206,7 @@ export function VisionProModelViewer() {
         };
         const resizeObserver = new ResizeObserver(resize);
         const modelVisibilityObserver = new IntersectionObserver(([entry]) => {
-          sectionInView = entry.isIntersecting;
+          stageInView = entry.isIntersecting;
           startAnimation();
         }, { threshold: 0.1 });
         const onVisibilityChange = () => startAnimation();
@@ -259,7 +260,7 @@ export function VisionProModelViewer() {
         };
       } catch {
         if (!active) return;
-        setStatus(`The ${selectedModel.name} preview could not load. The project boards below remain available.`);
+        setStatus(`The ${model.name} preview could not load. The project boards below remain available.`);
       }
     };
 
@@ -275,21 +276,36 @@ export function VisionProModelViewer() {
       observer.disconnect();
       disposeScene();
     };
-  }, [modelId, selectedModel]);
+  }, [model]);
 
+  return <div className="vision-model-stage" ref={stage} role="group" aria-label={`Interactive ${model.name} model viewer`}>
+    {status && <p className="vision-model-status" role="status">{status}</p>}
+  </div>;
+}
+
+export function VisionProModelViewer() {
   return <section className="vision-model" aria-labelledby="vision-model-title">
     <div className="vision-model-copy">
-      <p className="label">Interactive anatomy models</p>
-      <h2 id="vision-model-title">See injury and reconstruction.</h2>
-      <p>Two of George Ma’s ACL study models bring the Visual Bridge journey into the same spatial frame: first the injury, then the reconstructed state. They are educational visualisations, not diagnostic tools.</p>
-      <div className="vision-model-options" role="group" aria-label="Choose an ACL anatomy model">
-        {(Object.keys(models) as ModelId[]).map((id) => <button className="vision-model-option" type="button" key={id} aria-pressed={modelId === id} onClick={() => setModelId(id)}>{models[id].label}</button>)}
+      <div className="vision-model-title-block">
+        <p className="label">Interactive anatomy models</p>
+        <h2 id="vision-model-title">Compare injury and reconstruction.</h2>
       </div>
-      <p className="vision-model-selection" aria-live="polite"><strong>{selectedModel.name}</strong><span>{selectedModel.detail}</span></p>
-      <p className="vision-model-instructions" id="vision-model-instructions">Drag to orbit. Scroll or pinch to zoom. Arrow keys rotate. Home or double-click resets.</p>
+      <div className="vision-model-summary">
+        <p>Two of George Ma’s ACL study models place the injury and reconstructed state in the same frame. They are educational visualisations, not diagnostic tools.</p>
+        <p className="vision-model-instructions" id="vision-model-instructions">Drag either model to orbit. Scroll or pinch to zoom. Arrow keys rotate. Home or double-click resets.</p>
+      </div>
     </div>
-    <div className="vision-model-stage" ref={stage} role="group" aria-label={`Interactive ${selectedModel.name} model viewer`}>
-      {status && <p className="vision-model-status" role="status">{status}</p>}
+    <div className="vision-model-comparison" role="group" aria-label="Side-by-side ACL anatomy comparison">
+      {models.map((model) => <article className="vision-model-panel" key={model.id}>
+        <header className="vision-model-panel-header">
+          <p className="vision-model-index">{model.label}</p>
+          <div>
+            <h3>{model.name}</h3>
+            <p>{model.detail}</p>
+          </div>
+        </header>
+        <AnatomyModelStage model={model} />
+      </article>)}
     </div>
   </section>;
 }

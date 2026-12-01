@@ -137,6 +137,10 @@ test("uses the supplied GLB models as lazy project-cover previews", async () => 
   assert.match(cover, /somepen-v2\.glb/);
   assert.match(cover, /hip-dislocation-simulator-dark-canopy-studio\.glb/);
   assert.match(cover, /trio-model-tag/);
+  assert.match(page, /trio-card-departing/);
+  assert.match(page, /window\.location\.assign/);
+  assert.match(cover, /departureStartedAt/);
+  assert.match(cover, /applyCamera/);
 });
 
 test("keeps exactly eleven unique project records", async () => {

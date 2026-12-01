@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { PhotoOrbit, type OrbitPhoto } from "./photo-orbit";
 import { projects } from "./projects-data";
 import { ProjectModelCover, type ModelCoverId } from "./project-model-cover";
@@ -36,7 +36,9 @@ function HeroSlideshow(){
  const [hoveredOrFocused,setHoveredOrFocused] = useState(false);
  const [pageVisible,setPageVisible] = useState(true);
  const [reducedMotion,setReducedMotion] = useState(false);
- const move = (step:number) => setStart(index => (index + step + gallery.length) % gallery.length);
+ const [departingProject,setDepartingProject] = useState<string|null>(null);
+ const departureTimer=useRef<number|undefined>(undefined);
+ const move = useCallback((step:number) => {if(!departingProject)setStart(index => (index + step + gallery.length) % gallery.length)},[departingProject]);
  useEffect(()=>{
   const query=window.matchMedia("(prefers-reduced-motion: reduce)");
   const update=()=>setReducedMotion(query.matches);
@@ -47,24 +49,35 @@ function HeroSlideshow(){
   document.addEventListener("visibilitychange",updateVisibility);
   return()=>{query.removeEventListener("change",update);document.removeEventListener("visibilitychange",updateVisibility)};
  },[]);
+ useEffect(()=>()=>{if(departureTimer.current!==undefined)window.clearTimeout(departureTimer.current)},[]);
  useEffect(()=>{
   if(paused||hoveredOrFocused||reducedMotion||!pageVisible)return;
   const interval=window.setInterval(()=>move(1),8000);
   return()=>window.clearInterval(interval);
- },[paused,hoveredOrFocused,reducedMotion,pageVisible]);
+ },[paused,hoveredOrFocused,reducedMotion,pageVisible,move]);
  return <section className="project-trio" aria-label="Selected projects" aria-roledescription="carousel" onMouseEnter={()=>setHoveredOrFocused(true)} onMouseLeave={()=>setHoveredOrFocused(false)} onFocusCapture={()=>setHoveredOrFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setHoveredOrFocused(false)}}>
   <div className="trio-grid" aria-live="off">
    {[0,1,2].map(offset => {
     const item = gallery[(start + offset) % gallery.length];
     const preview = previews.find(entry => entry.id === item.id);
     const usesModelCover = modelCoverIds.has(item.id as ModelCoverId);
-    return <a className={`trio-card ${offset===0 ? "trio-card-active" : ""}`} href={`/projects/${item.id}/`} key={item.id}>
-     {usesModelCover ? <ProjectModelCover projectId={item.id as ModelCoverId} fallbackSrc={`/projects/${item.id}/preview.webp`} alt={preview?.alt ?? item.boards[0].alt} active={offset===0}/> : <div className="trio-cover"><img src={preview ? `/projects/${item.id}/preview.webp` : item.boards[0].src} alt={preview?.alt ?? item.boards[0].alt}/></div>}
+    const isActiveModelCover = usesModelCover&&offset===0;
+    const isDeparting = departingProject===item.id;
+    return <a className={`trio-card ${offset===0 ? "trio-card-active" : ""} ${isDeparting ? "trio-card-departing" : ""}`} href={`/projects/${item.id}/`} key={item.id} onClick={event=>{
+     if(!isActiveModelCover||reducedMotion||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+     event.preventDefault();
+     if(departingProject)return;
+     setPaused(true);
+     setDepartingProject(item.id);
+     departureTimer.current=window.setTimeout(()=>window.location.assign(`/projects/${item.id}/`),460);
+    }}>
+     {usesModelCover ? <ProjectModelCover projectId={item.id as ModelCoverId} fallbackSrc={`/projects/${item.id}/preview.webp`} alt={preview?.alt ?? item.boards[0].alt} active={offset===0} departing={isDeparting}/> : <div className="trio-cover"><img src={preview ? `/projects/${item.id}/preview.webp` : item.boards[0].src} alt={preview?.alt ?? item.boards[0].alt}/></div>}
      <small>{preview?.label ?? item.discipline}</small><strong>{preview?.title ?? item.title}</strong>
     </a>;
    })}
   </div>
-  <div className="trio-nav"><a href="#work">All {projects.length} projects ↓</a><button type="button" className="trio-pause" onClick={()=>setPaused(value=>!value)} aria-pressed={paused} aria-label={reducedMotion?"Reduced motion is enabled":paused?"Play project carousel":"Pause project carousel"} disabled={reducedMotion}>{reducedMotion?"still":paused?"play":"pause"}</button><button type="button" onClick={()=>move(-1)} aria-label="Previous projects">←</button><button type="button" onClick={()=>move(1)} aria-label="Next projects">→</button></div>
+  <span className="trio-status" role="status">{departingProject?`Opening ${gallery.find(item=>item.id===departingProject)?.title}.`:""}</span>
+  <div className="trio-nav"><a href="#work">All {projects.length} projects ↓</a><button type="button" className="trio-pause" onClick={()=>setPaused(value=>!value)} aria-pressed={paused} aria-label={reducedMotion?"Reduced motion is enabled":paused?"Play project carousel":"Pause project carousel"} disabled={reducedMotion||Boolean(departingProject)}>{reducedMotion?"still":paused?"play":"pause"}</button><button type="button" onClick={()=>move(-1)} aria-label="Previous projects" disabled={Boolean(departingProject)}>←</button><button type="button" onClick={()=>move(1)} aria-label="Next projects" disabled={Boolean(departingProject)}>→</button></div>
  </section>
 }
 

@@ -52,11 +52,17 @@ type ProjectModelCoverProps = {
   fallbackSrc: string;
   alt: string;
   active: boolean;
+  departing: boolean;
 };
 
-export function ProjectModelCover({ projectId, fallbackSrc, alt, active }: ProjectModelCoverProps) {
+export function ProjectModelCover({ projectId, fallbackSrc, alt, active, departing }: ProjectModelCoverProps) {
   const stage = useRef<HTMLDivElement>(null);
+  const departureStartedAt = useRef<number | null>(null);
   const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    departureStartedAt.current = departing ? performance.now() : null;
+  }, [departing]);
 
   useEffect(() => {
     const host = stage.current;
@@ -166,22 +172,32 @@ export function ProjectModelCover({ projectId, fallbackSrc, alt, active }: Proje
         let lastFrameTime = 0;
         let startedAt = performance.now();
 
+        let responsiveDistance = baseDistance;
         const render = () => renderer.render(scene, camera);
-        const frameModel = (elapsed: number) => {
+        const applyCamera = (departureProgress = 0) => {
+          camera.position.copy(basePosition).normalize().multiplyScalar(responsiveDistance * (1 - departureProgress * 0.2));
+          camera.lookAt(0, size.y * departureProgress * 0.04, 0);
+        };
+        const frameModel = (elapsed: number, departureProgress = 0) => {
           const entrance = Math.min(elapsed / 1.1, 1);
           const easedEntrance = 1 - Math.pow(1 - entrance, 3);
           const loopTime = Math.max(0, elapsed - 1.1);
-          turntable.rotation.y = config.restYaw + config.entryYaw * (1 - easedEntrance) + Math.sin(loopTime * 0.36) * config.sway;
-          turntable.position.y = Math.sin(loopTime * 0.72) * size.y * 0.006;
+          turntable.rotation.y = config.restYaw + config.entryYaw * (1 - easedEntrance) + Math.sin(loopTime * 0.36) * config.sway + departureProgress * 0.1;
+          turntable.position.y = Math.sin(loopTime * 0.72) * size.y * 0.006 + departureProgress * size.y * 0.012;
         };
         const fitView = () => {
           const rect = host.getBoundingClientRect();
           const aspect = Math.max(1, rect.width) / Math.max(1, rect.height);
-          const responsiveDistance = baseDistance * Math.max(1, 1.25 / aspect);
-          camera.position.copy(basePosition).normalize().multiplyScalar(responsiveDistance);
-          camera.lookAt(0, 0, 0);
+          responsiveDistance = baseDistance * Math.max(1, 1.25 / aspect);
           camera.aspect = aspect;
           camera.updateProjectionMatrix();
+          applyCamera();
+        };
+        const getDepartureProgress = (frameTime: number) => {
+          const departureStart = departureStartedAt.current;
+          if (!departureStart) return 0;
+          const progress = Math.min(Math.max((frameTime - departureStart) / 460, 0), 1);
+          return progress * progress;
         };
         const shouldAnimate = () => motionEnabled && isVisible && document.visibilityState === "visible";
         const draw = (frameTime: number) => {
@@ -189,7 +205,9 @@ export function ProjectModelCover({ projectId, fallbackSrc, alt, active }: Proje
           if (!shouldAnimate()) return;
           const frameDelta = lastFrameTime ? Math.min((frameTime - lastFrameTime) / 1000, 0.05) : 0;
           lastFrameTime = frameTime;
-          frameModel((frameTime - startedAt) / 1000);
+          const departureProgress = getDepartureProgress(frameTime);
+          frameModel((frameTime - startedAt) / 1000, departureProgress);
+          applyCamera(departureProgress);
           mixer?.update(frameDelta * 0.6);
           render();
           animationFrame = requestAnimationFrame(draw);
@@ -202,6 +220,7 @@ export function ProjectModelCover({ projectId, fallbackSrc, alt, active }: Proje
         };
         const renderStill = () => {
           frameModel(1.1);
+          applyCamera();
           render();
         };
         const resize = () => {

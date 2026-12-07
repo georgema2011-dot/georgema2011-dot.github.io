@@ -121,7 +121,8 @@ function AnatomyModelStage({ model }: { model: ModelOption }) {
         turntable.add(modelScene);
         scene.add(turntable);
         const frameSize = Math.max(size.x, size.y, size.z);
-        const baseDistance = Math.max(frameSize * 1.76, 1.4);
+        // A closer neutral frame keeps both studies legible before the visitor interacts.
+        const baseDistance = Math.max(frameSize * 1.5, 1.25);
         const baseVector = new THREE.Vector3(0.92, 0.38, 1).normalize();
         camera.far = Math.max(25, baseDistance * 5);
         camera.updateProjectionMatrix();

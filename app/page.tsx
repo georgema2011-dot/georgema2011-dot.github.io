@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PhotoOrbit, type OrbitPhoto } from "./photo-orbit";
-import { projects } from "./projects-data";
+import { projects, type Project } from "./projects-data";
 import { ProjectModelCover, type ModelCoverId } from "./project-model-cover";
 
 const archiveFiles=[
@@ -30,6 +30,11 @@ const gallery = [...previews.map(preview => projects.find(item => item.id === pr
  ...projects.filter(item => !previews.some(preview => preview.id === item.id))];
 const modelCoverIds = new Set<ModelCoverId>(["somepen", "hip-reduction-simulator"]);
 const projectOpenDuration = 500;
+
+function projectCover(project:Project){
+ const preview=previews.find(item=>item.id===project.id);
+ return {src:preview?"/projects/"+project.id+"/preview.webp":project.boards[0].src,alt:preview?.alt??project.boards[0].alt,title:preview?.title??project.title};
+}
 
 function HeroSlideshow(){
  const [start,setStart] = useState(0);
@@ -79,6 +84,71 @@ function HeroSlideshow(){
   </div>
   <span className="trio-status" role="status">{departingProject?`Opening ${gallery.find(item=>item.id===departingProject)?.title}.`:""}</span>
   <div className="trio-nav"><a href="#work">All {projects.length} projects ↓</a><button type="button" className="trio-pause" onClick={()=>setPaused(value=>!value)} aria-pressed={paused} aria-label={reducedMotion?"Reduced motion is enabled":paused?"Play project carousel":"Pause project carousel"} disabled={reducedMotion||Boolean(departingProject)}>{reducedMotion?"still":paused?"play":"pause"}</button><button type="button" onClick={()=>move(-1)} aria-label="Previous projects" disabled={Boolean(departingProject)}>←</button><button type="button" onClick={()=>move(1)} aria-label="Next projects" disabled={Boolean(departingProject)}>→</button></div>
+ </section>
+}
+
+function WorkCarousel(){
+ const [activeIndex,setActiveIndex]=useState(0);
+ const [direction,setDirection]=useState<1|-1>(1);
+ const [paused,setPaused]=useState(false);
+ const [interacting,setInteracting]=useState(false);
+ const [pageVisible,setPageVisible]=useState(true);
+ const [reducedMotion,setReducedMotion]=useState(false);
+ const total=gallery.length;
+ const current=gallery[activeIndex];
+ const previous=gallery[(activeIndex-1+total)%total];
+ const next=gallery[(activeIndex+1)%total];
+ const move=useCallback((step:number,manual=false)=>{
+  setDirection(step<0?-1:1);
+  if(manual)setPaused(true);
+  setActiveIndex(index=>(index+step+total)%total);
+ },[total]);
+ const selectProject=useCallback((index:number)=>{
+  if(index===activeIndex)return;
+  setDirection(index>activeIndex?1:-1);
+  setPaused(true);
+  setActiveIndex(index);
+ },[activeIndex]);
+ useEffect(()=>{
+  const query=window.matchMedia("(prefers-reduced-motion: reduce)");
+  const update=()=>setReducedMotion(query.matches);
+  update();
+  query.addEventListener("change",update);
+  const updateVisibility=()=>setPageVisible(!document.hidden);
+  updateVisibility();
+  document.addEventListener("visibilitychange",updateVisibility);
+  return()=>{query.removeEventListener("change",update);document.removeEventListener("visibilitychange",updateVisibility)};
+ },[]);
+ useEffect(()=>{
+  if(paused||interacting||reducedMotion||!pageVisible)return;
+  const interval=window.setInterval(()=>move(1),7200);
+  return()=>window.clearInterval(interval);
+ },[paused,interacting,reducedMotion,pageVisible,move]);
+ const activeCover=projectCover(current);
+ const previousCover=projectCover(previous);
+ const nextCover=projectCover(next);
+ return <section className="work-carousel" id="work" aria-labelledby="work-carousel-title" aria-roledescription="carousel" onMouseEnter={()=>setInteracting(true)} onMouseLeave={()=>setInteracting(false)} onFocusCapture={()=>setInteracting(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setInteracting(false)}}>
+  <header className="work-carousel-head">
+   <div><Label>Selected projects / {String(total).padStart(2,"0")}</Label><h2 id="work-carousel-title">Selected work.</h2></div>
+   <p>Across spatial, industrial and inclusive design. Move through the projects, then open any case study for the full process.</p>
+   <div className="work-carousel-controls">
+    <span aria-live="polite">{String(activeIndex+1).padStart(2,"0")} / {String(total).padStart(2,"0")}</span>
+    <button type="button" onClick={()=>move(-1,true)} aria-label={"Previous project: "+previous.title}>←</button>
+    <button type="button" onClick={()=>move(1,true)} aria-label={"Next project: "+next.title}>→</button>
+    <button type="button" className="work-carousel-pause" onClick={()=>setPaused(value=>!value)} aria-pressed={paused} aria-label={reducedMotion?"Reduced motion is enabled":paused?"Play project carousel":"Pause project carousel"} disabled={reducedMotion}>{reducedMotion?"still":paused?"play":"pause"}</button>
+   </div>
+  </header>
+  <div className="work-carousel-stage">
+   <button type="button" className="work-carousel-peek work-carousel-previous" onClick={()=>move(-1,true)} aria-label={"Previous project: "+previous.title}><img src={previousCover.src} alt="" loading="lazy" decoding="async"/><span>← {previousCover.title}</span></button>
+   <article className={"work-carousel-current "+(direction>0?"work-carousel-forward":"work-carousel-backward")} key={current.id}>
+    <a href={"/projects/"+current.id+"/"} aria-label={"Open "+current.title+" case study"}>
+     <figure><img src={activeCover.src} alt={activeCover.alt} loading="eager" decoding="async"/><figcaption><span>{String(activeIndex+1).padStart(2,"0")} / {String(total).padStart(2,"0")}</span><span>{current.discipline}</span><span>{current.year}</span></figcaption></figure>
+     <div className="work-carousel-copy"><p>{current.statement}</p><h3>{activeCover.title}</h3><span>Open case study ↗</span></div>
+    </a>
+   </article>
+   <button type="button" className="work-carousel-peek work-carousel-next" onClick={()=>move(1,true)} aria-label={"Next project: "+next.title}><img src={nextCover.src} alt="" loading="lazy" decoding="async"/><span>{nextCover.title} →</span></button>
+  </div>
+  <nav className="work-carousel-markers" aria-label="Choose a project">{gallery.map((project,index)=><button type="button" key={project.id} aria-current={index===activeIndex?"true":undefined} aria-label={"Show "+project.title} onClick={()=>selectProject(index)}><span>{String(index+1).padStart(2,"0")}</span><i aria-hidden="true"/></button>)}</nav>
  </section>
 }
 
@@ -134,7 +204,7 @@ export default function Home(){
   <section className="proof-strip" aria-label="Portfolio summary"><a href="#work"><strong>{projects.length}</strong><span>Case studies across interiors, products and services</span></a><a href="#experience"><strong>2</strong><span>Design internships at SpaceLogic and M Moser Associates</span></a><a href="#press"><strong>Press</strong><span>Featured by The Straits Times</span></a></section>
   <section className="about-grid" id="about"><Label>Profile / 00</Label><h2>Designing across scales.</h2><div><p>I design spaces, products and services around real behaviour. I am Ma Shun Ngai George, an interdisciplinary spatial and industrial designer interested in how planning, material choices and human behaviour reshape everyday experience.</p><blockquote className="profile-quote">“The idea begins as a small form in your head. It becomes real when you draw it, test it and share it.”</blockquote></div><ul><li>Spatial design</li><li>Industrial design</li><li>Inclusive design</li><li>Photography</li></ul></section>
   <section className="experience" id="experience" aria-labelledby="experience-title"><header><Label>Experience / 02</Label><h2 id="experience-title">Industry practice.</h2></header><ol><li><span>01</span><strong>SpaceLogic</strong><span>Design internship</span></li><li><span>02</span><strong>M Moser Associates</strong><span>Design internship</span></li></ol></section>
-  <section className="project-index" id="work"><header><Label>Selected projects / 01-{String(projects.length).padStart(2,"0")}</Label><h2>Work Index</h2></header><div className="index-list">{projects.map((project,index)=><a href={`/projects/${project.id}/`} key={project.id}><span>{String(index+1).padStart(2,"0")}</span><strong>{project.title}</strong><span>{project.discipline}</span><span>{project.year}</span><b>↗</b></a>)}</div></section>
+  <WorkCarousel/>
   <section className="press-feature" id="press" aria-labelledby="press-title">
    <div className="press-meta"><Label>Press / 01</Label><span>The Straits Times</span><time dateTime="2023-09-08">08.09.2023</time></div>
    <div className="press-story"><Label>Now Is Not The Time / Mirror Maze</Label><h2 id="press-title">A young designer’s view of legacy.</h2><p>The Straits Times featured Mr George Ma as one of 10 NYP students involved in creating the exhibition’s mirror-maze installation.</p></div>

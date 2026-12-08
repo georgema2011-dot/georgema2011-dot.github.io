@@ -34,7 +34,9 @@ test("server-renders the redesigned portfolio", async () => {
   assert.match(html, /The idea begins as a small form/);
   assert.match(html, /class="trio-grid"/);
   assert.match(html, /All .*11.* projects/);
-  assert.match(html, /Work Index/);
+  assert.match(html, /Selected work/);
+  assert.match(html, /class="work-carousel"/);
+  assert.doesNotMatch(html, /class="index-list"/);
   assert.match(html, /Photography/);
   assert.doesNotMatch(html, /Your site is taking shape|Building your site/i);
 });
@@ -50,6 +52,9 @@ test("keeps the portfolio semantic, responsive and image-led", async () => {
   assert.match(await (await render()).text(), /aria-roledescription="carousel"/);
   assert.match(page, /Pause project carousel/);
   assert.match(page, /\),8000\)/);
+  assert.match(page, /\),7200\)/);
+  assert.match(page, /aria-label="Choose a project"/);
+  assert.match(page, /work-carousel-markers/);
   assert.match(page, /String\(index\+1\)\.padStart\(2,"0"\)/);
   assert.match(orbit, /Pause orbit/);
   assert.match(orbit, /aria-modal="true"/);

@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element, @next/next/no-html-link-for-pages */
+/* eslint-disable @next/next/no-html-link-for-pages */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projects } from "../../projects-data";
@@ -20,12 +20,20 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     title: `${project.title} | Ma Shun Ngai George`,
     description: project.description,
     alternates: { canonical: `/projects/${project.id}/` },
+    keywords: [project.title, project.discipline, "design case study", "Ma Shun Ngai George", "Singapore design portfolio"],
+    robots: { index: true, follow: true },
     openGraph: {
       title: `${project.title} | Ma Shun Ngai George`,
       description: project.description,
       type: "article",
       url: `/projects/${project.id}/`,
       images: [{ url: project.boards[0].src, alt: project.boards[0].alt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} | Ma Shun Ngai George`,
+      description: project.description,
+      images: [project.boards[0].src],
     },
   };
 }
@@ -37,13 +45,22 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
   if (!project) notFound();
   const previous = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
+  const publicationYear = /^\d{4}$/.test(project.year) ? project.year : undefined;
   const creativeWork = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
+    "@id": `https://georgema2011-dot.github.io/projects/${project.id}/#creativework`,
     name: project.title,
     description: project.description,
-    dateCreated: project.year,
-    creator: { "@type": "Person", name: "Ma Shun Ngai George" },
+    ...(publicationYear ? { dateCreated: publicationYear } : {}),
+    creator: { "@id": "https://georgema2011-dot.github.io/#person", "@type": "Person", name: "Ma Shun Ngai George" },
+    author: { "@id": "https://georgema2011-dot.github.io/#person", "@type": "Person", name: "Ma Shun Ngai George" },
+    isPartOf: { "@id": "https://georgema2011-dot.github.io/#website", "@type": "WebSite", name: "Ma Shun Ngai George — Design Portfolio" },
+    mainEntityOfPage: `https://georgema2011-dot.github.io/projects/${project.id}/`,
+    genre: "Design case study",
+    keywords: [project.title, project.discipline, "design portfolio"],
+    about: project.discipline,
+    inLanguage: "en",
     url: `https://georgema2011-dot.github.io/projects/${project.id}/`,
     image: project.boards.map((board) => `https://georgema2011-dot.github.io${board.src}`),
   };

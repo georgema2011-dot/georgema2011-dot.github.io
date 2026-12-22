@@ -182,15 +182,30 @@ test("keeps exactly eleven unique project records", async () => {
 });
 
 test("publishes recruiter and project metadata with production URLs", async () => {
-  const [layout, projectPage] = await Promise.all([
+  const [layout, projectPage, projectData, robots, sitemap, llms] = await Promise.all([
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/projects/[id]/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/projects-data.ts", import.meta.url), "utf8"),
+    readFile(new URL("../public/robots.txt", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+    readFile(new URL("../public/llms.txt", import.meta.url), "utf8"),
   ]);
   assert.match(layout, /https:\/\/georgema2011-dot\.github\.io/);
   assert.match(layout, /Spatial and Industrial Designer/);
   assert.match(layout, /application\/ld\+json/);
+  assert.match(layout, /WebSite/);
+  assert.match(layout, /max-image-preview/);
   assert.match(projectPage, /generateMetadata/);
   assert.match(projectPage, /CreativeWork/);
+  assert.match(projectPage, /summary_large_image/);
+  assert.match(projectPage, /mainEntityOfPage/);
+  assert.match(robots, /Sitemap: https:\/\/georgema2011-dot\.github\.io\/sitemap\.xml/);
+  const ids = [...projectData.matchAll(/\{ id:"([^"]+)"/g)].map((match) => match[1]);
+  for (const id of ids) {
+    assert.match(sitemap, new RegExp(`/projects/${id}/`));
+    assert.match(llms, new RegExp(`/projects/${id}/`));
+  }
+  assert.match(llms, /georgema2011@gmail\.com/);
 });
 
 test("reserves image space across every case study and publishes the clarified Japandi brief", async () => {

@@ -1,0 +1,30 @@
+# Ma Shun Ngai George — Spatial + Industrial Designer
+
+> Portfolio of Ma Shun Ngai George, a Singapore-based spatial and industrial designer working across interiors, products, services, inclusive experiences and spatial computing.
+
+## Portfolio
+
+- [Portfolio home](https://georgema2011-dot.github.io/): Selected work and case-study index.
+- [Download portfolio PDF](https://georgema2011-dot.github.io/george-ma-portfolio.pdf): A PDF version of the portfolio.
+
+## Case studies
+
+- [Hip Reduction Simulator](https://georgema2011-dot.github.io/projects/hip-reduction-simulator/): Physical training simulator for hip-reduction procedures with adjustable resistance, tactile feedback and configurable scenarios.
+- [Visual Bridge: ACL Visualisation through the Visio Pro](https://georgema2011-dot.github.io/projects/visual-bridge/): Spatial-computing education prototype for newly diagnosed ACL patients.
+- [Japandi Retreat](https://georgema2011-dot.github.io/projects/japandi/): Compact residential interior study for flexible everyday living.
+- [Looking Through the Masks of the City](https://georgema2011-dot.github.io/projects/masks/): Urban intervention shaped by sound mapping, layered thresholds and collective making.
+- [The Union](https://georgema2011-dot.github.io/projects/union/): Public-space canopy and seating proposal around an existing tree.
+- [Watergrounds](https://georgema2011-dot.github.io/projects/watergrounds/): Play-design proposal combining climbing, wet play and an elevated outlook.
+- [Multi-Generational Bathroom](https://georgema2011-dot.github.io/projects/asda/): Inclusive bathroom proposal focused on reach, circulation, assistance and privacy.
+- [SCA-Lab](https://georgema2011-dot.github.io/projects/sca-lab/): Spatial and interaction-design proposal for a remote-control vehicle lab and connected control app.
+- [Eye( )accessories](https://georgema2011-dot.github.io/projects/eye-accessories/): 3D-printed modular eyewear concept with swappable lens modules.
+- [SOMEPEN](https://georgema2011-dot.github.io/projects/somepen/): Conceptual finger-mounted writing tool for working while moving.
+- [NUS Co-op](https://georgema2011-dot.github.io/projects/nus-coop/): Academic service and spatial proposal for a clearer campus retail experience.
+
+## Context
+
+The portfolio distinguishes academic proposals and prototypes from implemented work. Each case study includes its brief, approach, output and supporting visuals.
+
+## Contact
+
+- [Email George](mailto:georgema2011@gmail.com)

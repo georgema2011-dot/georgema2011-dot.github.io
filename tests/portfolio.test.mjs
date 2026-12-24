@@ -34,6 +34,8 @@ test("server-renders the redesigned portfolio", async () => {
   assert.match(html, /The idea begins as a small form/);
   assert.equal((html.match(/class="sb-slot"/g) ?? []).length, 15);
   assert.equal(new Set(html.match(/href="\/projects\/[^"]+\/"/g)).size, 11);
+  assert.equal((html.match(/class="sb-mechanism"/g) ?? []).length, 60);
+  assert.match(html, /aria-label="Board sound"/);
   assert.match(html, /Selected work/);
   assert.doesNotMatch(html, /class="index-list"/);
   assert.match(html, /Photography/);

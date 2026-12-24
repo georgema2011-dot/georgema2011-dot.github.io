@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from "react";
 import { PhotoOrbit, type OrbitPhoto } from "./photo-orbit";
-import { projects } from "./projects-data";
+
 import { Solari } from "./solari";
 
 const archiveFiles=[
@@ -60,14 +60,54 @@ function BlobIntro(){
 }
 
 export default function Home(){
+ const [panel,setPanel]=useState("");
+ const back=useRef<HTMLAnchorElement>(null);
+ const origin=useRef<HTMLElement|null>(null);
+ useEffect(()=>{
+  function sync(){
+   const name=location.hash.slice(1);
+   const next=["about","experience","press","photography","contact"].includes(name)?name:"";
+   if(next && !origin.current)origin.current=document.activeElement as HTMLElement;
+   setPanel(next);
+   requestAnimationFrame(()=>{
+    window.scrollTo(0,0);
+    if(next)back.current?.focus({preventScroll:true});
+    else if(origin.current){
+     origin.current.focus({preventScroll:true});
+     origin.current=null;
+    }
+   });
+  }
+  function escape(e:KeyboardEvent){
+   if(e.key==="Escape"&&!document.querySelector(".photo-lightbox")&&back.current)location.hash="work";
+  }
+  sync();
+  window.addEventListener("hashchange",sync);
+  window.addEventListener("keydown",escape,true);
+  return ()=>{
+   window.removeEventListener("hashchange",sync);
+   window.removeEventListener("keydown",escape,true);
+  };
+ },[]);
  return <main id="top">
-  <a className="skip-link" href="#work">Skip to selected work</a>
-  <nav className="site-nav" aria-label="Primary navigation"><a className="brand" href="#top">Ma / George</a><span className="nav-role">Spatial + Industrial Designer</span><div className="nav-links"><a href="#about">About</a><a href="#photography">Photography</a><a href="#contact">Contact</a></div></nav>
-  <Solari/>
-  <section className="proof-strip" aria-label="Portfolio summary"><a href="#work"><strong>{projects.length}</strong><span>Case studies across interiors, products and services</span></a><a href="#experience"><strong>2</strong><span>Design internships at SpaceLogic and M Moser Associates</span></a><a href="#press"><strong>Press</strong><span>Featured by The Straits Times</span></a></section>
+  <div hidden={!!panel}>
+   <Solari active={!panel}>
+    <nav className="sb-nav" aria-label="Primary navigation">
+     <a href="#about">About</a><a href="#experience">Experience</a><a href="#press">Press</a>
+     <a href="#contact">Contact</a><a href="/george-ma-portfolio.pdf" download>PDF ↓</a>
+    </nav>
+   </Solari>
+  </div>
+  <div hidden={!panel} className="sb-detail" key={panel}>
+   {panel&&<div className="sb-return"><a ref={back} href="#work">← Board</a><span>George Ma / {panel}</span></div>}
+  <div hidden={panel!=="about"}>
   <section className="about-grid" id="about"><Label>Profile / 00</Label><h2>Designing across scales.</h2><div><p>I design spaces, products and services around real behaviour. I am Ma Shun Ngai George, an interdisciplinary spatial and industrial designer interested in how planning, material choices and human behaviour reshape everyday experience.</p><blockquote className="profile-quote">“The idea begins as a small form in your head. It becomes real when you draw it, test it and share it.”</blockquote></div><ul><li>Spatial design</li><li>Industrial design</li><li>Inclusive design</li><li>Photography</li></ul></section>
+  {panel==="about"&&<BlobIntro/>}
+  </div>
+  <div hidden={panel!=="experience"}>
   <section className="experience" id="experience" aria-labelledby="experience-title"><header><Label>Experience / 02</Label><h2 id="experience-title">Industry practice.</h2></header><ol><li><span>01</span><strong>SpaceLogic</strong><span>Design internship</span></li><li><span>02</span><strong>M Moser Associates</strong><span>Design internship</span></li></ol></section>
-  <BlobIntro/>
+  </div>
+  <div hidden={panel!=="press"}>
   <section className="press-feature" id="press" aria-labelledby="press-title">
    <div className="press-meta"><Label>Press / 01</Label><span>The Straits Times</span><time dateTime="2023-09-08">08.09.2023</time></div>
    <div className="press-story"><Label>Now Is Not The Time / Mirror Maze</Label><h2 id="press-title">A young designer’s view of legacy.</h2><p>The Straits Times featured Mr George Ma as one of 10 NYP students involved in creating the exhibition’s mirror-maze installation.</p></div>
@@ -78,7 +118,11 @@ export default function Home(){
     <figure><img src="https://cassette.sphdigital.com.sg/image/straitstimes/edac579e3c78c6b0eee02337a7cc5f1b3ad707660c7c9d2aa977a1c96bdc72d7" alt="Mirror maze installation at the Now Is Not The Time exhibition" referrerPolicy="no-referrer" loading="lazy" decoding="async"/><figcaption><span>02</span>Mirror maze installation <cite>ST Photo: Ng Sor Luan</cite></figcaption></figure>
    </div>
   </section>
-  <PhotoOrbit photos={photographs}/>
-  <footer className="site-footer" id="contact"><div><Label>Contact / Singapore</Label><h2>Let’s discuss a role or project.</h2></div><a className="email" href="mailto:georgema2011@gmail.com">georgema2011@gmail.com ↗</a><div className="footer-line"><span>© 2026 Ma Shun Ngai George</span><a href="https://github.com/georgema2011-dot">GitHub</a><a href="#top">Back to top ↑</a></div></footer>
+  </div>
+  {panel==="photography"&&<PhotoOrbit photos={photographs}/>}
+  <div hidden={panel!=="contact"}>
+  <footer className="site-footer" id="contact"><div><Label>Contact / Singapore</Label><h2>Let’s discuss a role or project.</h2></div><a className="email" href="mailto:georgema2011@gmail.com">georgema2011@gmail.com ↗</a><div className="footer-line"><span>© 2026 Ma Shun Ngai George</span><a href="https://github.com/georgema2011-dot">GitHub</a><a href="/george-ma-portfolio.pdf" download>Portfolio PDF ↓</a></div></footer>
+  </div>
+  </div>
  </main>
 }

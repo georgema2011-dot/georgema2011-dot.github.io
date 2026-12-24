@@ -37,6 +37,11 @@ test("server-renders the redesigned portfolio", async () => {
   assert.equal((html.match(/class="sb-mechanism"/g) ?? []).length, 60);
   assert.match(html, /aria-label="Board sound"/);
   assert.match(html, /Selected work/);
+  for(const section of ["about","experience","press","photography","contact"]){
+    assert.ok(html.includes('href="#'+section+'"'));
+  }
+  assert.match(html, /Pause tile movement/);
+  assert.doesNotMatch(html,/Select a tile to preview|class="proof-strip"/);
   assert.doesNotMatch(html, /class="index-list"/);
   assert.match(html, /Photography/);
   assert.doesNotMatch(html, /Your site is taking shape|Building your site/i);

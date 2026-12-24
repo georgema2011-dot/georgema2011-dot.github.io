@@ -32,10 +32,9 @@ test("server-renders the redesigned portfolio", async () => {
   assert.match(html, /Ma Shun Ngai George/i);
   assert.match(html, /I design spaces, products and services around real behaviour/);
   assert.match(html, /The idea begins as a small form/);
-  assert.match(html, /class="trio-grid"/);
-  assert.match(html, /All .*11.* projects/);
+  assert.equal((html.match(/class="sb-slot"/g) ?? []).length, 15);
+  assert.equal(new Set(html.match(/href="\/projects\/[^"]+\/"/g)).size, 11);
   assert.match(html, /Selected work/);
-  assert.match(html, /class="work-carousel"/);
   assert.doesNotMatch(html, /class="index-list"/);
   assert.match(html, /Photography/);
   assert.doesNotMatch(html, /Your site is taking shape|Building your site/i);
@@ -49,13 +48,11 @@ test("keeps the portfolio semantic, responsive and image-led", async () => {
   ]);
   assert.match(page, /<main id="top">/);
   assert.match(page, /aria-label="Primary navigation"/);
-  assert.match(await (await render()).text(), /aria-roledescription="carousel"/);
-  assert.match(page, /Pause project carousel/);
-  assert.match(page, /\),8000\)/);
-  assert.match(page, /\),7200\)/);
-  assert.match(page, /aria-label="Choose a project"/);
-  assert.match(page, /work-carousel-markers/);
-  assert.match(page, /String\(index\+1\)\.padStart\(2,"0"\)/);
+  const board=await readFile(new URL("../app/solari.tsx",import.meta.url),"utf8");
+  assert.match(board,/prefers-reduced-motion/);
+  assert.match(board,/Escape/);
+  assert.match(board,/ArrowRight/);
+  assert.match(board,/aria-pressed/);
   assert.match(orbit, /Pause orbit/);
   assert.match(orbit, /aria-modal="true"/);
   const projectResponse = await renderPath("/projects/japandi");
@@ -156,7 +153,7 @@ test("ships George's ACL models as lazy Visual Bridge previews", async () => {
 
 test("uses the supplied GLB models as lazy project-cover previews", async () => {
   const [page, cover] = await Promise.all([
-    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/solari.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/project-model-cover.tsx", import.meta.url), "utf8"),
   ]);
   assert.match(page, /ProjectModelCover/);
@@ -168,8 +165,8 @@ test("uses the supplied GLB models as lazy project-cover previews", async () => 
   assert.match(cover, /somepen-v2\.glb/);
   assert.match(cover, /hip-dislocation-simulator-dark-canopy-studio\.glb/);
   assert.match(cover, /trio-model-tag/);
-  assert.match(page, /trio-card-departing/);
-  assert.match(page, /window\.location\.assign/);
+  assert.match(page, /sb-link/);
+  assert.match(page, /href={p.href}/);
   assert.match(cover, /departureStartedAt/);
   assert.match(cover, /applyCamera/);
 });

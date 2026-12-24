@@ -302,3 +302,63 @@ body h1, body h2, body h3, body .hero-copy h1,
 .vision-model-status{position:absolute;z-index:1;inset:auto 18px 18px 18px;max-width:34ch;margin:0;padding:10px 12px;background:rgb(255 255 252 / .9);border:var(--hairline);color:var(--ink);font-family:var(--body);font-size:.875rem;line-height:1.4}
 @media(max-width:900px){.vision-model-copy{grid-template-columns:1fr;min-height:0}.vision-model-title-block{border-right:0;border-bottom:var(--rule)}.vision-model-stage{height:480px;min-height:480px}}
 @media(max-width:620px){.vision-model-title-block,.vision-model-summary{padding:20px}.vision-model-title-block h2{margin-top:28px}.vision-model-summary{gap:26px}.vision-model-comparison{grid-template-columns:1fr}.vision-model-panel+.vision-model-panel{border-top:var(--rule);border-left:0}.vision-model-panel-header{min-height:92px}.vision-model-index{width:31%;min-width:96px;padding:15px 14px;font-size:.64rem}.vision-model-panel-header>div{padding:15px 16px}.vision-model-panel-header h3{font-size:2rem}.vision-model-panel-header p:not(.vision-model-index){font-size:.62rem}.vision-model-stage{height:430px;min-height:430px}.vision-model-status{inset:auto 14px 14px 14px;font-size:.82rem}}
+
+/* Nameplate typography. Keep display titles and the name in Anton. */
+:root{--board-copy:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+body :is(.sb-detail,.project-page,.photo-lightbox,.board-zoom,.portfolio-download,.sb) :is(p,a,button,li,blockquote,cite,dt,dd,figcaption,small,.nav-role,.archive-copy,.orbit-title,.sb-role,.sb-photo>span,.footer-line,.experience strong,.project-pagination strong,.project-pagination span){
+ font-family:var(--board-copy);
+ font-weight:400;
+ text-transform:uppercase;
+ letter-spacing:.08em;
+ line-height:1.5;
+}
+body :is(.sb-detail,.project-page) :is(p:not(.label,.statement),blockquote,dd,li,figcaption,.archive-copy,.board-note),
+body :is(.photo-lightbox,.board-zoom) :is(p,figcaption){
+ font-size:clamp(13px,1vw,16px);
+ line-height:1.7;
+ letter-spacing:.065em;
+ overflow-wrap:anywhere;
+}
+body .project-page .dossier-copy .statement,
+body .sb-detail .press-quote,
+body .sb-detail .experience strong{
+ font:400 clamp(17px,1.6vw,27px)/1.35 var(--board-copy);
+ letter-spacing:.045em;
+}
+body .sb-detail .site-footer .email{font-size:clamp(14px,3.3vw,58px);overflow-wrap:anywhere}
+body .sb .sb-role{line-height:1.2;letter-spacing:.12em}
+body .sb .sb-nav a{font-size:clamp(11px,1vw,16px)}
+body .sb .sb-photo>span{font-size:clamp(10px,.94vw,15px);line-height:1.2;letter-spacing:.045em}
+body .sb .sb-status a{font-size:13px}
+body .sb .sb-steps button{line-height:1}
+body .sb .sb-title strong{font-family:var(--heading);letter-spacing:normal}
+body .project-page .project-facts{grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}
+body .project-page .project-pagination strong{font-size:clamp(12px,1.1vw,18px);overflow-wrap:anywhere}
+@media(max-width:720px){
+ body .sb .sb-nav{gap:2.5cqw}
+ body .sb .sb-nav a{font-size:clamp(9px,2.7cqw,13px);letter-spacing:.035em}
+ body .sb .sb-photo>span{font-size:clamp(9px,2.45cqw,12px)}
+ body .sb .sb-status a{font-size:11px}
+ body .sb .sb-role{letter-spacing:.065em}
+}
+@media(max-height:540px) and (orientation:landscape){
+ body .sb .sb-nav a{font-size:9px}
+ body .sb .sb-nav{gap:1.5cqw}
+}
+
+/* Two independent hinged leaves reveal the actual page without duplicating its content. */
+.flap-reveal{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .flap-reveal{position:fixed;inset:0;z-index:999;pointer-events:none;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr);animation:clear-plates .9s step-end forwards}
+ .flap-reveal>div{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+ .flap-reveal i{--start:var(--delay);perspective:640px;position:relative}
+ .flap-reveal i:before,.flap-reveal i:after{content:"";position:absolute;inset:0 0 50%;transform-origin:bottom;background:#272827;border:1px solid #111;animation:plate-drop 146ms cubic-bezier(.54,0,.93,.45) var(--start) both}
+ .flap-reveal i:after{inset:50% 0 0;transform-origin:top;background:#222322;animation:plate-settle 224ms ease-out calc(var(--start) + 145ms) both}
+ @keyframes plate-drop{to{transform:rotateX(-90deg);background:#111}}
+ @keyframes plate-settle{0%{transform:rotateX(0)}60%{transform:rotateX(90deg)}78%{transform:rotateX(84deg)}100%{transform:rotateX(90deg);opacity:0}}
+ @keyframes clear-plates{to{visibility:hidden}}
+}
+@media(max-width:720px) and (min-height:541px),(max-width:720px) and (orientation:portrait){
+ .flap-reveal{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,1fr)}
+ .flap-reveal i{--start:var(--portrait)}
+}

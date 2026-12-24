@@ -102,10 +102,6 @@
 .sb-return a{padding:18px 0;color:#ffb338}
 .sb-detail{min-height:100svh}
 .sb-detail .site-footer,.sb-detail .experience{min-height:calc(100svh - 52px)}
-@media(prefers-reduced-motion:no-preference){
- .sb-detail:not([hidden]){animation:board-open .32s ease-out}
- @keyframes board-open{from{opacity:.25;transform:translateY(10px)}}
-}
 @media(prefers-reduced-motion:reduce){.sb-pause{display:none}}
 @media(max-width:720px){
  .sb{min-height:555px}

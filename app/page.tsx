@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { PhotoOrbit, type OrbitPhoto } from "./photo-orbit";
 
+import { FlapReveal } from "./flap-reveal";
 import { Solari } from "./solari";
 
 const archiveFiles=[
@@ -90,6 +91,7 @@ export default function Home(){
   };
  },[]);
  return <main id="top">
+  <FlapReveal key={"flip-"+panel}/>
   <div hidden={!!panel}>
    <Solari active={!panel}>
     <nav className="sb-nav" aria-label="Primary navigation">

@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 import type { Metadata } from "next";
+import { FlapReveal } from "../../flap-reveal";
 import { notFound } from "next/navigation";
 import { projects } from "../../projects-data";
 import { boardDimensions } from "../../board-dimensions";
@@ -66,6 +67,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
   };
 
   return <main className="project-page" id="top">
+    <FlapReveal key={project.id}/>
     <a className="skip-link" href="#case-study">Skip to case study</a>
     <nav className="site-nav" aria-label="Primary navigation">
       <a className="brand" href="/">Ma / George</a>

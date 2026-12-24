@@ -4,6 +4,7 @@ import { memo, useEffect, useRef, useState, type CSSProperties, type KeyboardEve
 import { projects } from "./projects-data";
 import { ProjectModelCover } from "./project-model-cover";
 import "./solari.css";
+import { flapStyle } from "./flap-reveal";
 
 const records = [
  ["japandi","Japandi Retreat","Interior"],
@@ -46,11 +47,7 @@ const Flap=memo(function Flap({slot,view,from}:{slot:number;view:View;from:View|
  const layer=(side:string,state:View)=><span className={"sb-half "+side}><span className="sb-art"><span className="sb-slice"><Face view={state} slot={slot}/></span></span></span>;
  return <span key={view.mode+view.index} className="sb-matrix" aria-hidden="true">
   {[0,1,2,3].map(part=>{
-   const col=part%2,row=part>>1;
-   // Sweep along the board, letting neighbours settle at slightly different times.
-   const jitter=(slot*43+part*29)%71;
-   const delay=(columns:number)=>(slot%columns*2+col)*37+(Math.floor(slot/columns)*2+row)*21+jitter+"ms";
-   const style={"--col":col,"--row":row,"--delay":delay(5),"--portrait":delay(3)} as CSSProperties;
+   const style=flapStyle(slot,part);
    return <span key={part} className="sb-mechanism" style={style}>
   {layer("sb-top",view)}
   {layer("sb-bottom",from??view)}

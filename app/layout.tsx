@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   creator: "Ma Shun Ngai George",
   publisher: "Ma Shun Ngai George",
   category: "Design portfolio",
+  verification: { google: "IuylxL2o64qCTyz18frQQ431_S-cfZF4ltb401RuVjY" },
   keywords: ["spatial designer", "industrial designer", "interior design", "product design", "inclusive design", "Singapore designer", "design portfolio"],
   robots: {
     index: true,

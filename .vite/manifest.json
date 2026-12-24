@@ -1,55 +1,55 @@
 {
-  "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js": {
+  "../../node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js": {
     "file": "_next/static/chunks/three.module-BaoEZdhJ.js",
     "name": "three.module",
-    "src": "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js",
+    "src": "../../node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js",
     "isDynamicEntry": true
   },
-  "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/controls/OrbitControls.js": {
+  "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/controls/OrbitControls.js": {
     "file": "_next/static/chunks/OrbitControls-D1Y4fgPe.js",
     "name": "OrbitControls",
-    "src": "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/controls/OrbitControls.js",
+    "src": "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/controls/OrbitControls.js",
     "isDynamicEntry": true,
     "imports": [
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js"
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js"
     ]
   },
-  "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/environments/RoomEnvironment.js": {
+  "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/environments/RoomEnvironment.js": {
     "file": "_next/static/chunks/RoomEnvironment-BI3MvaZw.js",
     "name": "RoomEnvironment",
-    "src": "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/environments/RoomEnvironment.js",
+    "src": "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/environments/RoomEnvironment.js",
     "isDynamicEntry": true,
     "imports": [
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js"
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js"
     ]
   },
-  "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/draco_decoder.js": {
+  "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/draco_decoder.js": {
     "file": "_next/static/media/draco_decoder.fzg4nYZr.js",
-    "src": "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/draco_decoder.js"
+    "src": "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/draco_decoder.js"
   },
-  "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/draco_decoder.wasm": {
+  "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/draco_decoder.wasm": {
     "file": "_next/static/media/draco_decoder.C32yEggz.wasm",
-    "src": "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/draco_decoder.wasm"
+    "src": "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/draco_decoder.wasm"
   },
-  "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/draco_wasm_wrapper.js": {
+  "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/draco_wasm_wrapper.js": {
     "file": "_next/static/media/draco_wasm_wrapper.DxJM36Ib.js",
-    "src": "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/draco_wasm_wrapper.js"
+    "src": "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/draco_wasm_wrapper.js"
   },
-  "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/gltf/draco_decoder.wasm": {
+  "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/gltf/draco_decoder.wasm": {
     "file": "_next/static/media/draco_decoder.Z1_iN-Ht.wasm",
-    "src": "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/gltf/draco_decoder.wasm"
+    "src": "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/gltf/draco_decoder.wasm"
   },
-  "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js": {
+  "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js": {
     "file": "_next/static/media/draco_wasm_wrapper.fZCQGLGb.js",
-    "src": "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js"
+    "src": "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js"
   },
-  "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/DRACOLoader.js": {
+  "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/DRACOLoader.js": {
     "file": "_next/static/chunks/DRACOLoader-CZDZvlZA.js",
     "name": "DRACOLoader",
-    "src": "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/DRACOLoader.js",
+    "src": "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/DRACOLoader.js",
     "isDynamicEntry": true,
     "imports": [
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js"
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js"
     ],
     "assets": [
       "_next/static/media/draco_decoder.C32yEggz.wasm",
@@ -59,19 +59,19 @@
       "_next/static/media/draco_decoder.Z1_iN-Ht.wasm"
     ]
   },
-  "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/GLTFLoader.js": {
+  "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/GLTFLoader.js": {
     "file": "_next/static/chunks/GLTFLoader-CZOQSiRE.js",
     "name": "GLTFLoader",
-    "src": "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+    "src": "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
     "isDynamicEntry": true,
     "imports": [
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js"
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js"
     ]
   },
-  "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_7226e7a02af70088ff6dcd3c3cbc63e0/node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "_next/static/chunks/layout-segment-context-CTRaAi31.js",
+  "../../node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_7226e7a02af70088ff6dcd3c3cbc63e0/node_modules/vinext/dist/shims/layout-segment-context.js": {
+    "file": "_next/static/chunks/layout-segment-context-DElq62Z0.js",
     "name": "layout-segment-context",
-    "src": "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_7226e7a02af70088ff6dcd3c3cbc63e0/node_modules/vinext/dist/shims/layout-segment-context.js",
+    "src": "../../node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_7226e7a02af70088ff6dcd3c3cbc63e0/node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
@@ -101,7 +101,7 @@
     ]
   },
   "app/hip-reduction-model-viewer.tsx": {
-    "file": "_next/static/chunks/hip-reduction-model-viewer-Diuu9lKz.js",
+    "file": "_next/static/chunks/hip-reduction-model-viewer-CsjxHgpL.js",
     "name": "hip-reduction-model-viewer",
     "src": "app/hip-reduction-model-viewer.tsx",
     "isDynamicEntry": true,
@@ -111,15 +111,15 @@
       "_framework-BgSIrAUN.js"
     ],
     "dynamicImports": [
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js",
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/DRACOLoader.js",
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/controls/OrbitControls.js",
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/environments/RoomEnvironment.js"
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js",
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/DRACOLoader.js",
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/controls/OrbitControls.js",
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/environments/RoomEnvironment.js"
     ]
   },
   "app/page.tsx": {
-    "file": "_next/static/chunks/page-CIp3-bXz.js",
+    "file": "_next/static/chunks/page-Bh-MvJKB.js",
     "name": "page",
     "src": "app/page.tsx",
     "isDynamicEntry": true,
@@ -129,15 +129,18 @@
       "_framework-BgSIrAUN.js"
     ],
     "dynamicImports": [
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js",
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/DRACOLoader.js",
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/environments/RoomEnvironment.js",
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js",
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/DRACOLoader.js",
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/environments/RoomEnvironment.js",
       "app/symbiote-scene.ts"
+    ],
+    "css": [
+      "_next/static/css/page.TbN0K-YM.css"
     ]
   },
   "app/somepen-model-viewer.tsx": {
-    "file": "_next/static/chunks/somepen-model-viewer-DNqTk9L3.js",
+    "file": "_next/static/chunks/somepen-model-viewer-B8z4TYtq.js",
     "name": "somepen-model-viewer",
     "src": "app/somepen-model-viewer.tsx",
     "isDynamicEntry": true,
@@ -147,11 +150,11 @@
       "_framework-BgSIrAUN.js"
     ],
     "dynamicImports": [
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js",
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/DRACOLoader.js",
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/controls/OrbitControls.js",
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/environments/RoomEnvironment.js"
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js",
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/DRACOLoader.js",
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/controls/OrbitControls.js",
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/environments/RoomEnvironment.js"
     ]
   },
   "app/symbiote-scene.ts": {
@@ -160,11 +163,11 @@
     "src": "app/symbiote-scene.ts",
     "isDynamicEntry": true,
     "imports": [
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js"
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js"
     ]
   },
   "app/vision-pro-model-viewer.tsx": {
-    "file": "_next/static/chunks/vision-pro-model-viewer-D5wSAY2z.js",
+    "file": "_next/static/chunks/vision-pro-model-viewer-CTgFaAdm.js",
     "name": "vision-pro-model-viewer",
     "src": "app/vision-pro-model-viewer.tsx",
     "isDynamicEntry": true,
@@ -174,15 +177,15 @@
       "_framework-BgSIrAUN.js"
     ],
     "dynamicImports": [
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js",
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/DRACOLoader.js",
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/controls/OrbitControls.js",
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/environments/RoomEnvironment.js"
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/build/three.module.js",
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/loaders/DRACOLoader.js",
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/controls/OrbitControls.js",
+      "../../node_modules/.pnpm/three@0.185.1/node_modules/three/examples/jsm/environments/RoomEnvironment.js"
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "_next/static/chunks/index-aVAjCKbR.js",
+    "file": "_next/static/chunks/index-CI350Ekq.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
@@ -192,12 +195,12 @@
     ],
     "dynamicImports": [
       "virtual:vinext-app-browser-entry",
-      "../../../Users/gma/Documents/ChatGPT/Portfolio/node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_7226e7a02af70088ff6dcd3c3cbc63e0/node_modules/vinext/dist/shims/layout-segment-context.js",
       "app/page.tsx",
       "app/hip-reduction-model-viewer.tsx",
       "app/vision-pro-model-viewer.tsx",
       "app/somepen-model-viewer.tsx",
-      "app/board-image.tsx"
+      "app/board-image.tsx",
+      "../../node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_7226e7a02af70088ff6dcd3c3cbc63e0/node_modules/vinext/dist/shims/layout-segment-context.js"
     ]
   }
 }

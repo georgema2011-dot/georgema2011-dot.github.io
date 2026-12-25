@@ -80,7 +80,7 @@ test("keeps the portfolio semantic, responsive and image-led", async () => {
   assert.match(hipHtml, /Interactive model/);
   assert.match(hipHtml, /hip-reduction-simulator-presentation\.pdf/);
   assert.ok(hipHtml.includes("/projects/hip-reduction-simulator/exploded.webp"));
-  assert.equal((hipHtml.match(/class="board-view"/g) ?? []).length, 7);
+  assert.equal((hipHtml.match(/class="board-view"/g) ?? []).length, 10);
   const coopResponse = await renderPath("/projects/nus-coop");
   assert.equal(coopResponse.status, 200);
   const coopHtml = await coopResponse.text();

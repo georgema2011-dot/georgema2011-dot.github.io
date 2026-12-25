@@ -9,7 +9,7 @@ import { flapStyle } from "./flap-reveal";
 const records = [
  ["japandi","Japandi Retreat","Interior"],
  ["somepen","SOMEPEN","Product"],
- ["union","The Union","Architecture","/projects/union/elevation.webp"],
+ ["union","The Union","Architecture","/projects/union/sweep.webp"],
  ["visual-bridge","Visual Bridge","Spatial computing"],
  ["sca-lab","SCA-Lab","Interaction"],
  ["hip-reduction-simulator","Hip Reductor","Product"],

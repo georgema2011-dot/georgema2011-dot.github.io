@@ -19,6 +19,10 @@ export const boardDimensions: Record<string, { width: number; height: number }> 
     "width": 1404,
     "height": 993
   },
+  "/projects/union/sweep.webp": { width: 3200, height: 2080 },
+  "/projects/union/edge.webp": { width: 2600, height: 1690 },
+  "/projects/union/node.webp": { width: 2600, height: 1690 },
+  "/projects/union/link.webp": { width: 2600, height: 1690 },
   "/projects/union/elevation.webp": { width: 3200, height: 1800 },
   "/projects/union/parallel.webp": { width: 3200, height: 1800 },
   "/portfolio/page-19.jpg": {

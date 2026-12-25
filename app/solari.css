@@ -127,14 +127,14 @@ main:has(.sb-wall) + .portfolio-download{display:none}
 .sb-union{background:#303030;--zoom:1.15}
 .sb-union img{object-fit:contain;position:relative;top:-4%}
 .sb-visual-bridge img{object-position:39% 48%}
-.sb-sca-lab{--frame:max(183cqw,218cqh);--anchor:calc(-40.5% - 50cqw) -49%;--origin:68% 49%}
+.sb-sca-lab img{object-position:46% 42%}
 .sb-lost-in-the-crowd{background:#0e2626}
 .sb-lost-in-the-crowd img{position:absolute;max-width:none;clip-path:inset(0 0 14% 0);width:min(265cqw,390cqh);height:auto;left:50%;top:44%;translate:-72.6% -47%;transform-origin:72.6% 47%}
 .sb-wall[data-fit=false] .sb-panorama[data-project="lost-in-the-crowd"] img{object-fit:contain}
 @media(max-width:620px){.sb-wall .sb-nav{gap:1.7cqw;font-size:min(2.9cqw,13px)}.sb-wall .sb-nav a{padding-inline:0}}
 .sb-somepen img{object-position:69% 50%}
 /* Keep slide margins, secondary panels and typography outside each crop. */
-.sb-photo:is(.sb-sca-lab,.sb-eye-accessories,.sb-watergrounds,.sb-asda,.sb-masks,.sb-nus-coop) img{
+.sb-photo:is(.sb-eye-accessories,.sb-watergrounds,.sb-asda,.sb-masks,.sb-nus-coop) img{
  position:absolute;max-width:none;height:auto;width:var(--frame);
  left:50%;top:50%;translate:var(--anchor);transform-origin:var(--origin,center)
 }

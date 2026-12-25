@@ -11,7 +11,7 @@ const records = [
  ["somepen","SOMEPEN","Product"],
  ["union","The Union","Architecture","/projects/union/sweep.webp"],
  ["visual-bridge","Visual Bridge","Spatial computing"],
- ["sca-lab","SCA-Lab","Interaction"],
+ ["sca-lab","SCA-Lab","Interaction","/projects/sca-lab/canopy.jpg"],
  ["hip-reduction-simulator","Hip Reductor","Product","/projects/hip-reduction-simulator/exploded.webp"],
  ["watergrounds","Watergrounds","Public space","/portfolio/page-21.jpg"],
  ["masks","Masks of the City","Urban study","/portfolio/page-06.jpg"],

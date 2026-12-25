@@ -14,7 +14,7 @@ export type Project = {
 };
 
 const scaLabPages = [
-  { page: 1, caption: "Cover" }, { page: 4, caption: "Design concept" },
+  { page: 4, caption: "Design concept" },
   { page: 5, caption: "Spatial programme" }, { page: 7, caption: "Land and water testing terrain" },
   { page: 11, caption: "Viewing and control area" }, { page: 13, caption: "Innovation workshop" },
   { page: 15, caption: "Cloud control application" },
@@ -69,7 +69,14 @@ export const projects: Project[] = [
     {src:"/portfolio/page-23.jpg",alt:"Dimensioned bathroom plans and elevations",caption:"Plans and elevations"},
     {src:"/portfolio/page-24.jpg",alt:"Bathroom details and material mood board",caption:"Details, finishes and material study"}]},
   { id:"sca-lab", number:"06", title:"SCA-Lab", discipline:"Spatial + interaction design", year:"Academic study", statement:"Anywhere. Anytime. Always in control.", description:"A two-level remote-control vehicle lab at Junction 8's roof garden combines making, workshops and community areas with adaptable drone, land-vehicle and aquatic test zones, supported by a connected control app.", document:{href:"/projects/sca-lab/sca-lab-presentation.pdf",label:"View original presentation deck"}, facts:[
-    {label:"Focus",value:"Remote-control communities"},{label:"Method",value:"Spatial programme and interaction flow"},{label:"Output",value:"Roof-garden lab and control app"}], boards:scaLabPages.map(({page,caption})=>({src:`/projects/sca-lab/page-${String(page).padStart(2,"0")}.webp`,alt:`SCA-Lab presentation page ${page}: ${caption}`,caption}))},
+    {label:"Focus",value:"Remote-control communities"},{label:"Method",value:"Spatial programme and interaction flow"},{label:"Output",value:"Roof-garden lab and control app"}], boards:[
+    {src:"/projects/sca-lab/canopy.jpg",alt:"A sweeping canopy shelters two curved workshop pods and an elevated ramp",caption:"Roof garden / Arrival"},
+    {src:"/projects/sca-lab/overhead.jpg",alt:"Overhead rendering of the curved circulation routes around the central net and enclosed spaces",caption:"Spatial layout / Overhead view"},
+    {src:"/projects/sca-lab/walkway.jpg",alt:"Visitors cross the upper walkway between tubular enclosures beneath a translucent canopy",caption:"Upper level / Connecting walkway"},
+    {src:"/projects/sca-lab/net.jpg",alt:"Visitors recline on a suspended net beside a curved viewing window",caption:"Community space / Suspended net"},
+    {src:"/projects/sca-lab/terrain.jpg",alt:"A visitor carries equipment beside the indoor water channel and textured terrain",caption:"Testing area / Land and water"},
+    {src:"/projects/sca-lab/workbench.jpg",alt:"A curved workbench with monitors and tools inside an enclosed workshop pod",caption:"Workshop / Shared workbench"},
+    ...scaLabPages.map(({page,caption})=>({src:`/projects/sca-lab/page-${String(page).padStart(2,"0")}.webp`,alt:`SCA-Lab presentation page ${page}: ${caption}`,caption}))]},
   { id:"eye-accessories", number:"07", title:"Eye( )accessories", discipline:"Industrial design", year:"2025", statement:"Perspective, shifted.", description:"A fully 3D-printed eyewear concept shifts support from the nose bridge to the head. The face-fitting frame explores swappable lens modules and a flip-up configuration.", document:{href:"/projects/eye-accessories/industrial-design-showcase.pdf",label:"View original showcase"}, facts:[
     {label:"Focus",value:"Modular face fit"},{label:"Method",value:"3D printing and component system"},{label:"Output",value:"Adjustable eyewear concept"}], boards:[
     {src:"/projects/eye-accessories/page-01.webp",alt:"Eye accessories head-mounted eyewear prototype and concept overview",caption:"Product concept / form exploration"},

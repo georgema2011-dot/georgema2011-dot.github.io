@@ -1,4 +1,10 @@
 export const boardDimensions: Record<string, { width: number; height: number }> = {
+  "/projects/sca-lab/canopy.jpg": { width:1920, height:1080 },
+  "/projects/sca-lab/overhead.jpg": { width:1920, height:1080 },
+  "/projects/sca-lab/walkway.jpg": { width:1920, height:1080 },
+  "/projects/sca-lab/net.jpg": { width:1920, height:1080 },
+  "/projects/sca-lab/terrain.jpg": { width:1920, height:1080 },
+  "/projects/sca-lab/workbench.jpg": { width:1920, height:1080 },
   "/projects/lost-in-the-crowd/1.webp": { width:2560, height:1440 },
   "/projects/lost-in-the-crowd/5.webp": { width:2560, height:1440 },
   "/projects/lost-in-the-crowd/11.webp": { width:2560, height:1440 },

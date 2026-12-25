@@ -69,7 +69,7 @@
     ]
   },
   "../../node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_7226e7a02af70088ff6dcd3c3cbc63e0/node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "_next/static/chunks/layout-segment-context-BGqbc2qD.js",
+    "file": "_next/static/chunks/layout-segment-context-BGuzYtE-.js",
     "name": "layout-segment-context",
     "src": "../../node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_7226e7a02af70088ff6dcd3c3cbc63e0/node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -101,7 +101,7 @@
     ]
   },
   "app/hip-reduction-model-viewer.tsx": {
-    "file": "_next/static/chunks/hip-reduction-model-viewer-LyvxAUP0.js",
+    "file": "_next/static/chunks/hip-reduction-model-viewer-D95rBe0q.js",
     "name": "hip-reduction-model-viewer",
     "src": "app/hip-reduction-model-viewer.tsx",
     "isDynamicEntry": true,
@@ -119,7 +119,7 @@
     ]
   },
   "app/page.tsx": {
-    "file": "_next/static/chunks/page-DtqfVZWC.js",
+    "file": "_next/static/chunks/page-DXexfIV-.js",
     "name": "page",
     "src": "app/page.tsx",
     "isDynamicEntry": true,
@@ -136,11 +136,11 @@
       "app/symbiote-scene.ts"
     ],
     "css": [
-      "_next/static/css/page.XEJ_WeBa.css"
+      "_next/static/css/page.CbhyPJS0.css"
     ]
   },
   "app/somepen-model-viewer.tsx": {
-    "file": "_next/static/chunks/somepen-model-viewer-DrwaFxTT.js",
+    "file": "_next/static/chunks/somepen-model-viewer-SvB1rQTG.js",
     "name": "somepen-model-viewer",
     "src": "app/somepen-model-viewer.tsx",
     "isDynamicEntry": true,
@@ -167,7 +167,7 @@
     ]
   },
   "app/vision-pro-model-viewer.tsx": {
-    "file": "_next/static/chunks/vision-pro-model-viewer-CqjqHZdv.js",
+    "file": "_next/static/chunks/vision-pro-model-viewer-Cx47xuy7.js",
     "name": "vision-pro-model-viewer",
     "src": "app/vision-pro-model-viewer.tsx",
     "isDynamicEntry": true,
@@ -185,7 +185,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "_next/static/chunks/index-_mks0ERo.js",
+    "file": "_next/static/chunks/index-B9j7HUf5.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,

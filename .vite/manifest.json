@@ -69,7 +69,7 @@
     ]
   },
   "../../node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_7226e7a02af70088ff6dcd3c3cbc63e0/node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "_next/static/chunks/layout-segment-context-BufH8f7t.js",
+    "file": "_next/static/chunks/layout-segment-context-BCUhbJbx.js",
     "name": "layout-segment-context",
     "src": "../../node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_7226e7a02af70088ff6dcd3c3cbc63e0/node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -100,8 +100,19 @@
       "_framework-BgSIrAUN.js"
     ]
   },
+  "app/bridge-tour.tsx": {
+    "file": "_next/static/chunks/bridge-tour-BmHamIwm.js",
+    "name": "bridge-tour",
+    "src": "app/bridge-tour.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-C60lm6uB.js",
+      "_framework-BgSIrAUN.js",
+      "app/board-image.tsx"
+    ]
+  },
   "app/hip-reduction-model-viewer.tsx": {
-    "file": "_next/static/chunks/hip-reduction-model-viewer-Btt93-aa.js",
+    "file": "_next/static/chunks/hip-reduction-model-viewer-B3n25-oN.js",
     "name": "hip-reduction-model-viewer",
     "src": "app/hip-reduction-model-viewer.tsx",
     "isDynamicEntry": true,
@@ -119,7 +130,7 @@
     ]
   },
   "app/page.tsx": {
-    "file": "_next/static/chunks/page-BmTaLAa3.js",
+    "file": "_next/static/chunks/page-Cl8Ns67E.js",
     "name": "page",
     "src": "app/page.tsx",
     "isDynamicEntry": true,
@@ -140,7 +151,7 @@
     ]
   },
   "app/somepen-model-viewer.tsx": {
-    "file": "_next/static/chunks/somepen-model-viewer-DmkbwBUf.js",
+    "file": "_next/static/chunks/somepen-model-viewer-CFA72D2s.js",
     "name": "somepen-model-viewer",
     "src": "app/somepen-model-viewer.tsx",
     "isDynamicEntry": true,
@@ -158,7 +169,7 @@
     ]
   },
   "app/symbiote-scene.ts": {
-    "file": "_next/static/chunks/symbiote-scene-CT1-cmGr.js",
+    "file": "_next/static/chunks/symbiote-scene-C4xzS1fB.js",
     "name": "symbiote-scene",
     "src": "app/symbiote-scene.ts",
     "isDynamicEntry": true,
@@ -167,7 +178,7 @@
     ]
   },
   "app/vision-pro-model-viewer.tsx": {
-    "file": "_next/static/chunks/vision-pro-model-viewer-rgC0L84V.js",
+    "file": "_next/static/chunks/vision-pro-model-viewer-Ywq75ydU.js",
     "name": "vision-pro-model-viewer",
     "src": "app/vision-pro-model-viewer.tsx",
     "isDynamicEntry": true,
@@ -185,7 +196,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "_next/static/chunks/index-uZi5LAWN.js",
+    "file": "_next/static/chunks/index-C3qGb8eh.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
@@ -195,6 +206,7 @@
     ],
     "dynamicImports": [
       "virtual:vinext-app-browser-entry",
+      "app/bridge-tour.tsx",
       "app/page.tsx",
       "app/hip-reduction-model-viewer.tsx",
       "app/vision-pro-model-viewer.tsx",

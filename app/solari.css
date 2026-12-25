@@ -127,3 +127,6 @@ main:has(.sb-wall) + .portfolio-download{display:none}
  .sb-title strong{font-size:min(2.4cqw,5cqh)}
 }
 .sb-wall[data-fit=false] .sb-panorama[data-project="union"] img{object-fit:contain;background:#303030}
+.sb-hip-reduction-simulator{--zoom:1.29;background:#202932}
+.sb-hip-reduction-simulator img{position:relative;top:-5%;left:2%}
+.sb-slot>a:is(:hover,:focus-visible) .sb-hip-reduction-simulator img{scale:1.31}

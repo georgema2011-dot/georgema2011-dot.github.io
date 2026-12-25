@@ -45,6 +45,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
   const index = projects.findIndex((item) => item.id === id);
   const project = projects[index];
   if (!project) notFound();
+  const cover = project.id === "sca-lab" ? project.boards[0] : null;
   const previous = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
   const publicationYear = /^\d{4}$/.test(project.year) ? project.year : undefined;
@@ -76,6 +77,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       <div className="nav-links"><a href="/#work" aria-current="page">Projects</a><a href="/#photography">Photography</a><a href="/#contact">Contact</a></div>
     </nav>
     <article className="dossier project-case" id="case-study">
+      {cover && <figure className="board" style={{margin:0}}>
+        <BoardImage {...cover} {...boardDimensions[cover.src]} eager/>
+      </figure>}
       <header className="dossier-head">
         <div className="dossier-number"><p className="label">Project</p><span>{project.number}</span></div>
         <div className="dossier-title"><p className="label">{project.discipline} / {project.year}</p><h1 style={project.id==="visual-bridge"?{lineHeight:1.08}:undefined}>{project.title}</h1></div>
@@ -96,7 +100,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       {project.id === "somepen" && <SomepenModelViewer/>}
       {project.id === "visual-bridge" && <VisionProModelViewer/>}
       <div className={`board-grid ${project.boards.length > 3 ? "board-grid-many" : `board-grid-${project.boards.length}`}`}>
-        {project.boards.map((board, boardIndex) => <Fragment key={board.src}>
+        {project.boards.map((board, boardIndex) => board === cover ? null : <Fragment key={board.src}>
         <figure className={`board board-${boardIndex + 1}`}>
           <BoardImage src={board.src} alt={board.alt} caption={board.caption} width={boardDimensions[board.src].width} height={boardDimensions[board.src].height} eager={boardIndex===0}/>
           <figcaption><span>{project.number}.{String(boardIndex + 1).padStart(2, "0")}</span><span>{board.caption}</span></figcaption>

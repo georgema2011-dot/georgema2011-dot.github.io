@@ -1,4 +1,5 @@
 export const boardDimensions: Record<string, { width: number; height: number }> = {
+  "/projects/hip-reduction-simulator/exploded.webp": { width:3840, height:2160 },
   "/portfolio/page-04.jpg": {
     "width": 1404,
     "height": 993

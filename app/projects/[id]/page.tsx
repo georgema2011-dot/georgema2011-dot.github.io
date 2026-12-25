@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import { FlapReveal } from "../../flap-reveal";
 import { notFound } from "next/navigation";
@@ -84,15 +85,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         <div style={{padding:"20px 3vw",display:"flex",justifyContent:"space-between",alignItems:"center",gap:16}}><h2 style={{margin:0,fontSize:"clamp(1.5rem,3vw,2.5rem)"}}>Project demo</h2><a className="deck-link" style={{marginTop:0}} href={project.demo.href} target="_blank" rel="noreferrer">Watch on YouTube ↗</a></div>
         <iframe src={`${project.demo.href.replace("https://youtu.be/","https://www.youtube-nocookie.com/embed/")}?playsinline=1`} title={`${project.title} - project demo`} width="1280" height="720" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" style={{display:"block",width:"100%",height:"auto",aspectRatio:"16 / 9",minHeight:200,border:0}}/>
       </section>}
-      {project.id === "hip-reduction-simulator" && <HipReductionModelViewer/>}
       {project.id === "somepen" && <SomepenModelViewer/>}
       {project.id === "visual-bridge" && <VisionProModelViewer/>}
       <div className={`board-grid ${project.boards.length > 3 ? "board-grid-many" : `board-grid-${project.boards.length}`}`}>
-        {project.boards.map((board, boardIndex) => <figure className={`board board-${boardIndex + 1}`} key={board.src}>
+        {project.boards.map((board, boardIndex) => <Fragment key={board.src}>
+        <figure className={`board board-${boardIndex + 1}`}>
           <BoardImage src={board.src} alt={board.alt} caption={board.caption} width={boardDimensions[board.src].width} height={boardDimensions[board.src].height} eager={boardIndex===0}/>
           <figcaption><span>{project.number}.{String(boardIndex + 1).padStart(2, "0")}</span><span>{board.caption}</span></figcaption>
           {board.note&&<p className="board-note">{board.note}</p>}
-        </figure>)}
+        </figure>
+        {project.id === "hip-reduction-simulator" && boardIndex === 0 && <div style={{gridColumn:"1 / -1"}}><HipReductionModelViewer/></div>}
+        </Fragment>)}
       </div>
     </article>
     <nav className="project-pagination" aria-label="Project navigation">

@@ -12,7 +12,7 @@ const records = [
  ["union","The Union","Architecture","/projects/union/sweep.webp"],
  ["visual-bridge","Visual Bridge","Spatial computing"],
  ["sca-lab","SCA-Lab","Interaction"],
- ["hip-reduction-simulator","Hip Reductor","Product"],
+ ["hip-reduction-simulator","Hip Reductor","Product","/projects/hip-reduction-simulator/exploded.webp"],
  ["watergrounds","Watergrounds","Public space","/portfolio/page-21.jpg"],
  ["masks","Masks of the City","Urban study","/portfolio/page-06.jpg"],
  ["eye-accessories","Eye Accessories","Product","/projects/eye-accessories/page-01.webp"],
@@ -160,7 +160,7 @@ export function Solari({active,children}:{active:boolean;children:React.ReactNod
   </div>
   <div className="sb-console">
    <div className="sb-modes">{(["Grid","Titles"] as const).map(mode=><button onKeyDown={keys} type="button" key={mode} aria-pressed={view.mode===mode} onClick={()=>change(mode)}>{mode}</button>)}</div>
-   {focus?<div className="sb-status" aria-live="polite"><span>{number(view.index)}</span><a onKeyDown={keys} href={p.href}>{p.title} ↗</a>{!model&&p.id!=="union"&&<button onKeyDown={keys} aria-pressed={fit} onClick={()=>setFit(!fit)}>Fit</button>}{modelId&&<button onKeyDown={keys} aria-pressed={model} onClick={()=>setModel(!model)}>3D</button>}</div>:null}
+   {focus?<div className="sb-status" aria-live="polite"><span>{number(view.index)}</span><a onKeyDown={keys} href={p.href}>{p.title} ↗</a>{!model&&p.id!=="union"&&p.id!=="hip-reduction-simulator"&&<button onKeyDown={keys} aria-pressed={fit} onClick={()=>setFit(!fit)}>Fit</button>}{modelId&&<button onKeyDown={keys} aria-pressed={model} onClick={()=>setModel(!model)}>3D</button>}</div>:null}
    <div className="sb-steps">
     {!focus&&<button className="sb-pause" aria-label={paused?"Resume tile movement":"Pause tile movement"} onClick={()=>setPaused(!paused)}>{paused?"▶":"Ⅱ"}</button>}
     <button className="sb-audio" onKeyDown={keys} aria-label="Board sound" title={sound?"Mute board":"Enable sound"} aria-pressed={sound} onClick={toggleSound}>

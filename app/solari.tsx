@@ -39,7 +39,7 @@ function Face({view,slot}:{view:View;slot:number}){
  const p=records[i];
  return view.mode==="Titles"?
   <span className="sb-title"><small>{number(i)} / {p.kind}</small><strong>{p.title}</strong><small>{p.year}</small></span>:
-  <span className={"sb-photo sb-"+p.id}><img alt="" src={p.src}/><span>{p.title}</span></span>;
+  <span className={"sb-photo sb-"+p.id}><img key={p.id} alt="" src={p.src}/><span>{p.title}</span></span>;
 }
 
 // The upper leaf falls toward the viewer. Its reverse becomes the new lower half.
@@ -50,8 +50,10 @@ const Flap=memo(function Flap({slot,view,from}:{slot:number;view:View;from:View|
    const style=flapStyle(slot,part);
    return <span key={part} className="sb-mechanism" style={style}>
   {layer("sb-top",view)}
-  {layer("sb-bottom",from??view)}
-  {from && <>{layer("sb-top sb-out",from)}{layer("sb-bottom sb-in",view)}</>}
+  {/* Keep the landed leaf mounted so cleanup cannot restart the image zoom. */}
+  {from && layer("sb-bottom",from)}
+  {from && layer("sb-top sb-out",from)}
+  {layer(from ? "sb-bottom sb-in" : "sb-bottom",view)}
   <span className="sb-axis"/>
   </span>;
   })}

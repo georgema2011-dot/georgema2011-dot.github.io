@@ -362,3 +362,14 @@ body .project-page .project-pagination strong{font-size:clamp(12px,1.1vw,18px);o
  .flap-reveal{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,1fr)}
  .flap-reveal i{--start:var(--portrait)}
 }
+
+#walkthrough{scroll-margin-top:80px;border-bottom:var(--rule);min-width:0}
+#walkthrough header{display:flex;align-items:center;padding:12px 3vw;gap:6px}
+#walkthrough h2{margin:0 auto 0 0;font-size:clamp(1.4rem,3vw,2.5rem)}
+#walkthrough button{width:44px;height:44px;border:1px solid currentColor;border-radius:50%;font:22px Arial;cursor:pointer}
+#walkthrough button:disabled{opacity:.3;cursor:default}
+#walkthrough p{padding:16px 3vw;font:clamp(11px,1vw,15px)/1.5 monospace;text-transform:uppercase}
+.tour-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;background:#241f18}
+.tour-track>div{flex:0 0 100%;min-width:0;scroll-snap-align:start}
+.tour-track img{width:100%;display:block;height:auto;max-height:76svh;object-fit:contain}
+@media(max-width:360px){.project-case .vision-model-title-block h2{font-size:11vw;max-width:100%}}

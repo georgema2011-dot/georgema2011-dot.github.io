@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
+import { BridgeTour } from "../../bridge-tour";
 import { Fragment } from "react";
 import type { Metadata } from "next";
 import { FlapReveal } from "../../flap-reveal";
@@ -18,6 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const project = projects.find((item) => item.id === id);
   if (!project) return {};
+  const preview = id==="visual-bridge" ? {src:"/projects/visual-bridge/tour/15.webp",alt:"Annotated torn ACL in Visual Bridge"} : project.boards[0];
   return {
     title: `${project.title} | Ma Shun Ngai George`,
     description: project.description,
@@ -29,13 +31,13 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       description: project.description,
       type: "article",
       url: `/projects/${project.id}/`,
-      images: [{ url: project.boards[0].src, alt: project.boards[0].alt }],
+      images: [{ url: preview.src, alt: preview.alt }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.title} | Ma Shun Ngai George`,
       description: project.description,
-      images: [project.boards[0].src],
+      images: [preview.src],
     },
   };
 }
@@ -93,6 +95,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         <iframe id="game" title={project.title+" – playable game"} src={project.game} loading="lazy" allowFullScreen
           style={{display:"block",width:"100%",height:"min(78svh,850px)",border:0,background:"#10292a"}}/>
       </section>}
+      {project.id==="visual-bridge" && <BridgeTour/>}
       {project.demo&&<section aria-label="Project video demonstration" style={{borderBottom:"var(--rule)"}}>
         <div style={{padding:"20px 3vw",display:"flex",justifyContent:"space-between",alignItems:"center",gap:16}}><h2 style={{margin:0,fontSize:"clamp(1.5rem,3vw,2.5rem)"}}>Project demo</h2><a className="deck-link" style={{marginTop:0}} href={project.demo.href} target="_blank" rel="noreferrer">Watch on YouTube ↗</a></div>
         <iframe src={`${project.demo.href.replace("https://youtu.be/","https://www.youtube-nocookie.com/embed/")}?playsinline=1`} title={`${project.title} - project demo`} width="1280" height="720" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" style={{display:"block",width:"100%",height:"auto",aspectRatio:"16 / 9",minHeight:200,border:0}}/>

@@ -10,7 +10,7 @@ const records = [
  ["japandi","Japandi Retreat","Interior"],
  ["somepen","SOMEPEN","Product"],
  ["union","The Union","Architecture","/projects/union/sweep.webp"],
- ["visual-bridge","Visual Bridge","Spatial computing"],
+ ["visual-bridge","Visual Bridge","Spatial computing","/projects/visual-bridge/tour/15.webp"],
  ["sca-lab","SCA-Lab","Interaction","/projects/sca-lab/canopy.jpg"],
  ["hip-reduction-simulator","Hip Reductor","Product","/projects/hip-reduction-simulator/exploded.webp"],
  ["watergrounds","Watergrounds","Public space","/portfolio/page-21.jpg"],

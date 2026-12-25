@@ -100,7 +100,7 @@ test("keeps the portfolio semantic, responsive and image-led", async () => {
   assert.match(bridgeHtml, /Torn ACL/);
   assert.match(bridgeHtml, /Rebuilt ACL/);
   assert.doesNotMatch(bridgeHtml, /ARLOOPA|Knee Anatomy by/);
-  assert.equal((bridgeHtml.match(/class="board-view"/g) ?? []).length, 6);
+  assert.equal((bridgeHtml.match(/class="board-view"/g) ?? []).length, 23);
   assert.match(css, /grid-template-columns:repeat\(12/);
   assert.match(css, /@media\(max-width:620px\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);

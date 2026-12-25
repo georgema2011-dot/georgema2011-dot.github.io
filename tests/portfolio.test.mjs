@@ -73,6 +73,9 @@ test("keeps the portfolio semantic, responsive and image-led", async () => {
   const somepenHtml = await somepenResponse.text();
   assert.match(somepenHtml, /Four colours\. One movement\./);
   assert.match(somepenHtml, /Interactive model/);
+  const gameHtml = await (await renderPath("/projects/lost-in-the-crowd")).text();
+  assert.match(gameHtml, /<iframe[^>]*id="game"[^>]*src="https:\/\/editor\.p5js\.org\/georgema2011\/full\/lQBtJcsRA"/);
+  assert.ok(gameHtml.includes('href="#play"'));
   const hipResponse = await renderPath("/projects/hip-reduction-simulator");
   assert.equal(hipResponse.status, 200);
   const hipHtml = await hipResponse.text();

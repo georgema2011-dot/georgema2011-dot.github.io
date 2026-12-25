@@ -8,6 +8,7 @@ export type Project = {
   description: string;
   document?: { href: string; label: string };
   facts?: Array<{ label: string; value: string }>;
+  game?: string;
   demo?: { href: string; label: string };
   boards: Array<{ src: string; alt: string; caption: string; note?: string }>;
 };
@@ -90,7 +91,7 @@ export const projects: Project[] = [
     statement:"How do you search a crowd?",
     description:"Find the person in a red jacket with a rubber duck on their shoulder. Tilt your phone to move a magnifying glass, or drag it across the scene. After five rounds, the game turns your search habits into a personal card.",
     facts:[{label:"Interaction",value:"Motion and touch controls in p5.js"},{label:"Feedback",value:"Game logic selects a search style. AI writes the summary."},{label:"Playtesting",value:"Three classmates tried the game. Tilt sensitivity varied across phones, so touch controls kept the game playable."}],
-    document:{href:"https://editor.p5js.org/georgema2011/full/lQBtJcsRA",label:"Play the game"},
+    game:"https://editor.p5js.org/georgema2011/full/lQBtJcsRA",
     demo:{href:"https://youtu.be/nVTqu0rxhsc",label:"Watch the demo"},
     boards:[
       {src:"/projects/lost-in-the-crowd/1.webp",alt:"A magnifying glass isolates a red jacket and a yellow duck in an illustrated crowd",caption:"The challenge / Match both clues"},

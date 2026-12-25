@@ -1,4 +1,9 @@
 export const boardDimensions: Record<string, { width: number; height: number }> = {
+  "/projects/lost-in-the-crowd/1.webp": { width:2560, height:1440 },
+  "/projects/lost-in-the-crowd/5.webp": { width:2560, height:1440 },
+  "/projects/lost-in-the-crowd/11.webp": { width:2560, height:1440 },
+  "/projects/lost-in-the-crowd/13.webp": { width:2560, height:1440 },
+  "/projects/lost-in-the-crowd/3.webp": { width:2560, height:1440 },
   "/projects/hip-reduction-simulator/ward.webp": { width:3840, height:2160 },
   "/projects/hip-reduction-simulator/knee-motion.webp": { width:3840, height:2160 },
   "/projects/hip-reduction-simulator/resistance.webp": { width:3840, height:2160 },

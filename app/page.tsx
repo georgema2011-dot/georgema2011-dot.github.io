@@ -95,7 +95,7 @@ export default function Home(){
   <div hidden={!!panel}>
    <Solari active={!panel}>
     <nav className="sb-nav" aria-label="Primary navigation">
-     <a href="#about">About</a><a href="#experience">Experience</a><a href="#press">Press</a>
+     <a href="#about">About</a><a href="#experience">Experience</a><a href="#photography">Photography</a><a href="#press">Press</a>
      <a href="#contact">Contact</a><a href="/george-ma-portfolio.pdf" download>PDF ↓</a>
     </nav>
    </Solari>

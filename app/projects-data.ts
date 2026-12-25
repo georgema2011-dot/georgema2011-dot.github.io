@@ -86,4 +86,16 @@ export const projects: Project[] = [
     {src:"/projects/nus-coop/page-23.webp",alt:"Online order screen and in-store collection point illustrating the connected service proposal",caption:"Omnichannel system / delivery and pickup"},
     {src:"/projects/nus-coop/page-27.webp",alt:"Zoning plan for the NUS Co-op proposal showing student entrepreneurship, merchandise and pickup areas",caption:"Spatial proposal / zones and flow"},
     {src:"/projects/nus-coop/page-28.webp",alt:"Axonometric rendering of the proposed NUS Co-op community retail layout",caption:"Final proposal / community retail layout"}]},
+  { id:"lost-in-the-crowd", number:"12", title:"Lost in the Crowd", discipline:"Interaction design + game design", year:"2026",
+    statement:"How do you search a crowd?",
+    description:"Find the person in a red jacket with a rubber duck on their shoulder. Tilt your phone to move a magnifying glass, or drag it across the scene. After five rounds, the game turns your search habits into a personal card.",
+    facts:[{label:"Interaction",value:"Motion and touch controls in p5.js"},{label:"Feedback",value:"Game logic selects a search style. AI writes the summary."},{label:"Playtesting",value:"Three classmates tried the game. Tilt sensitivity varied across phones, so touch controls kept the game playable."}],
+    document:{href:"https://editor.p5js.org/georgema2011/full/lQBtJcsRA",label:"Play the game"},
+    demo:{href:"https://youtu.be/nVTqu0rxhsc",label:"Watch the demo"},
+    boards:[
+      {src:"/projects/lost-in-the-crowd/1.webp",alt:"A magnifying glass isolates a red jacket and a yellow duck in an illustrated crowd",caption:"The challenge / Match both clues"},
+      {src:"/projects/lost-in-the-crowd/5.webp",alt:"Five illustrated scenes showing how the search changes from a morning market to a shifting crowd",caption:"Level design / Five search environments"},
+      {src:"/projects/lost-in-the-crowd/11.webp",alt:"Comparison of the target with two characters who match only one clue",caption:"Interaction / Feedback after a wrong tap"},
+      {src:"/projects/lost-in-the-crowd/13.webp",alt:"Five illustrated cards describing different ways of searching the crowd",caption:"Results / Five search styles"},
+      {src:"/projects/lost-in-the-crowd/3.webp",alt:"Diagram linking the phone game, a Google Sheets leaderboard and AI summaries",caption:"System design / From play to feedback"}]},
 ];

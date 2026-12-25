@@ -18,10 +18,10 @@ const records = [
  ["eye-accessories","Eye Accessories","Product","/projects/eye-accessories/page-01.webp"],
  ["asda","ASDA","Interior","/portfolio/page-22.jpg"],
  ["nus-coop","NUS Co-op","Service","/projects/nus-coop/page-27.webp"],
- ["photography","Photography","Archive","/photo-dump/web/scandinavia-van.webp"]
+ ["lost-in-the-crowd","Lost in the Crowd","Game design","/projects/lost-in-the-crowd/1.webp"]
 ].map(([id,title,kind,image])=>({
  id,title,kind,src:image || "/projects/"+id+"/preview.webp",
- href:id==="photography"?"#photography":"/projects/"+id+"/",
+ href:"/projects/"+id+"/",
  year:projects.find(p=>p.id===id)?.year
 }));
 type Mode = "Grid" | "Titles" | "Focus";
@@ -103,14 +103,14 @@ export function Solari({active,children}:{active:boolean;children:React.ReactNod
   const timer=setTimeout(()=>setFrom(null),920);
   return ()=>clearTimeout(timer);
  },[from]);
- // Permute two cells without hiding a project or moving the photography shortcut.
+ // Permute two cells without hiding a project.
  useEffect(()=>{
   if(!active||paused||focus)return;
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const timer=setInterval(()=>{
    const wall=board.current;
    if(!wall||document.hidden||reduced.matches||wall.querySelector(":focus-visible")||wall.querySelector(":active"))return;
-   const free=view.order.map((_,i)=>i).filter(i=>i<records.length-1&&!wall.children[i<6?i:i+3].matches(":hover"));
+   const free=view.order.map((_,i)=>i).filter(i=>!wall.children[i<6?i:i+3].matches(":hover"));
    if(free.length<2)return;
    const a=free[cursor.current%free.length];
    const b=free[(cursor.current+Math.ceil(free.length/2))%free.length];
@@ -148,8 +148,8 @@ export function Solari({active,children}:{active:boolean;children:React.ReactNod
     const changed=from && (from.mode!==view.mode||focus||from.order[pos]!==i);
     const flap=<Flap slot={slot} view={view} from={changed?from:null}/>;
     return <div key={slot} className="sb-slot" style={style}>
-     {item?<a aria-label={item.id==="photography"?item.title:"Preview "+item.title} href={item.href} inert={focus} onClick={e=>{
-      if(item.id==="photography"||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+     {item?<a aria-label={"Preview "+item.title} href={item.href} inert={focus} onClick={e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       e.preventDefault();change("Focus",i);requestAnimationFrame(()=>board.current?.querySelector<HTMLAnchorElement>(".sb-link")?.focus({preventScroll:true}));
      }}>{flap}</a>:flap}
     </div>;
@@ -167,7 +167,7 @@ export function Solari({active,children}:{active:boolean;children:React.ReactNod
        <path d="M1 3h3v3H1zM6 3.5h13v2H6zM1 8.5h3v3H1zM6 9h13v2H6zM1 14h3v3H1zM6 14.5h13v2H6z"/>}
      </svg>
     </button>)}</div>
-   {focus?<div className="sb-status" aria-live="polite"><span>{number(view.index)}</span><a onKeyDown={keys} href={p.href}>{p.title} ↗</a>{!model&&p.id!=="union"&&p.id!=="hip-reduction-simulator"&&<button onKeyDown={keys} aria-pressed={fit} onClick={()=>setFit(!fit)}>Fit</button>}{modelId&&<button onKeyDown={keys} aria-pressed={model} onClick={()=>setModel(!model)}>3D</button>}</div>:null}
+   {focus?<div className="sb-status" aria-live="polite"><span>{number(view.index)}</span><a onKeyDown={keys} href={p.href}>{p.title} ↗</a>{!model&&p.id!=="union"&&p.id!=="lost-in-the-crowd"&&p.id!=="hip-reduction-simulator"&&<button onKeyDown={keys} aria-pressed={fit} onClick={()=>setFit(!fit)}>Fit</button>}{modelId&&<button onKeyDown={keys} aria-pressed={model} onClick={()=>setModel(!model)}>3D</button>}</div>:null}
    <div className="sb-steps">
     {!focus&&<button className="sb-pause" aria-label={paused?"Resume tile movement":"Pause tile movement"} onClick={()=>setPaused(!paused)}>{paused?"▶":"Ⅱ"}</button>}
     <button className="sb-audio" onKeyDown={keys} aria-label="Board sound" title={sound?"Mute board":"Enable sound"} aria-pressed={sound} onClick={toggleSound}>

@@ -33,7 +33,7 @@ test("server-renders the redesigned portfolio", async () => {
   assert.match(html, /I design spaces, products and services around real behaviour/);
   assert.match(html, /The idea begins as a small form/);
   assert.equal((html.match(/class="sb-slot"/g) ?? []).length, 15);
-  assert.equal(new Set(html.match(/href="\/projects\/[^"]+\/"/g)).size, 11);
+  assert.equal(new Set(html.match(/href="\/projects\/[^"]+\/"/g)).size, 12);
   assert.equal((html.match(/class="sb-mechanism"/g) ?? []).length, 60);
   assert.match(html, /aria-label="Board sound"/);
   assert.match(html, /Selected work/);
@@ -179,11 +179,11 @@ test("uses the supplied GLB models as lazy project-cover previews", async () => 
   assert.match(cover, /applyCamera/);
 });
 
-test("keeps exactly eleven unique project records", async () => {
+test("keeps exactly twelve unique project records", async () => {
   const projectData = await readFile(new URL("../app/projects-data.ts", import.meta.url), "utf8");
   const ids = [...projectData.matchAll(/\{ id:"([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(ids.length, 11);
-  assert.equal(new Set(ids).size, 11);
+  assert.equal(ids.length, 12);
+  assert.equal(new Set(ids).size, 12);
 });
 
 test("publishes recruiter and project metadata with production URLs", async () => {

@@ -159,7 +159,12 @@ export function Solari({active,children}:{active:boolean;children:React.ReactNod
    </a>}
   </div>
   <div className="sb-console">
-   <div className="sb-modes">{(["Grid","Titles"] as const).map(mode=><button onKeyDown={keys} type="button" key={mode} aria-pressed={view.mode===mode} onClick={()=>change(mode)}>{mode}</button>)}</div>
+   <div className="sb-modes">{(["Grid","Titles"] as const).map(mode=><button onKeyDown={keys} type="button" key={mode} aria-label={mode} title={mode} aria-pressed={view.mode===mode} onClick={()=>change(mode)}>
+     <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" style={{display:"block",margin:"auto"}}>
+      {mode==="Grid" ? <path d="M2 2h7v7H2zM11 2h7v7h-7zM2 11h7v7H2zM11 11h7v7h-7z"/> :
+       <path d="M1 3h3v3H1zM6 3.5h13v2H6zM1 8.5h3v3H1zM6 9h13v2H6zM1 14h3v3H1zM6 14.5h13v2H6z"/>}
+     </svg>
+    </button>)}</div>
    {focus?<div className="sb-status" aria-live="polite"><span>{number(view.index)}</span><a onKeyDown={keys} href={p.href}>{p.title} ↗</a>{!model&&p.id!=="union"&&p.id!=="hip-reduction-simulator"&&<button onKeyDown={keys} aria-pressed={fit} onClick={()=>setFit(!fit)}>Fit</button>}{modelId&&<button onKeyDown={keys} aria-pressed={model} onClick={()=>setModel(!model)}>3D</button>}</div>:null}
    <div className="sb-steps">
     {!focus&&<button className="sb-pause" aria-label={paused?"Resume tile movement":"Pause tile movement"} onClick={()=>setPaused(!paused)}>{paused?"▶":"Ⅱ"}</button>}

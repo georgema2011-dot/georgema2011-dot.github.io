@@ -9,6 +9,7 @@
 
 ## Case studies
 
+- [Lost in the Crowd](https://georgema2011-dot.github.io/projects/lost-in-the-crowd/): A mobile search game with tilt controls, touch input and personalised feedback.
 - [Hip Reduction Simulator](https://georgema2011-dot.github.io/projects/hip-reduction-simulator/): Physical training simulator for hip-reduction procedures with adjustable resistance, tactile feedback and configurable scenarios.
 - [Visual Bridge: ACL Visualisation through the Visio Pro](https://georgema2011-dot.github.io/projects/visual-bridge/): Spatial-computing education prototype for newly diagnosed ACL patients.
 - [Japandi Retreat](https://georgema2011-dot.github.io/projects/japandi/): Compact residential interior study for flexible everyday living.

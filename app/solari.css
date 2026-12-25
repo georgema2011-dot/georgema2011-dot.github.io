@@ -8,7 +8,7 @@
 .sb-slice{position:absolute;width:200%;height:200%;left:calc(-100% * var(--col));top:calc(-100% * var(--row))}
 
 .sb-mechanism{--time:var(--delay)}
-@media(max-width:720px){.sb-mechanism{--time:var(--portrait)}}
+@media(max-width:720px),(orientation:portrait){.sb-mechanism{--time:var(--portrait)}}
 .sb-half{position:absolute;left:0;width:100%;height:50%;overflow:hidden;backface-visibility:hidden;clip-path:inset(calc(3px - var(--row)*2.5px) calc(.5px + var(--col)*2.5px) 0 calc(3px - var(--col)*2.5px) round 2px 2px 0 0)}
 .sb-top{top:0;transform-origin:center bottom}
 .sb-bottom{bottom:0;transform-origin:center top;clip-path:inset(0 calc(.5px + var(--col)*2.5px) calc(.5px + var(--row)*2.5px) calc(3px - var(--col)*2.5px) round 0 0 2px 2px)}
@@ -23,17 +23,11 @@
 @keyframes release{from{transform:rotateX(0)}to{transform:rotateX(-90deg);filter:brightness(.45)}}
 @keyframes land{0%{transform:rotateX(90deg);filter:brightness(.52)}55%{transform:rotateX(0);filter:brightness(1)}73%{transform:rotateX(7deg)}90%{transform:rotateX(0)}96%{transform:rotateX(1deg)}100%{transform:rotateX(0)}}
 .sb-name{width:300%;left:calc(-100% * var(--part));display:flex;align-items:center;justify-content:center;font:400 min(14cqw,25cqh)/1 var(--heading);letter-spacing:-.025em;white-space:nowrap;color:#faf8ed}
-.sb-photo{overflow:hidden}
+.sb-photo{overflow:hidden;container-type:size}
 .sb-photo img,.sb-panorama img{height:100%;width:100%;object-fit:cover}
 .sb-photo img{transition:scale .36s;scale:var(--zoom,1)}
-.sb-union img{object-fit:contain;background:#303030}
-.sb-watergrounds,.sb-masks{--zoom:1.18}
-.sb-asda{--zoom:1.55;transform-origin:left}
-.sb-asda img{transform-origin:15% 50%}
-.sb-somepen{--zoom:1.24}
-.sb-somepen img{transform-origin:90% 25%}
 .sb-photo>span{position:absolute;bottom:0;left:0;width:100%;padding:45px 14px 13px;font:500 clamp(12px,1.1vw,18px)/1.15 var(--body);color:white;background:linear-gradient(transparent,#000e);letter-spacing:-.02em}
-.sb-slot>a:is(:hover,:focus-visible) img{scale:calc(var(--zoom,1) * 1.055)}
+.sb-slot>a:is(:hover,:focus-visible) img{scale:calc(var(--zoom,1) * 1.025)}
 .sb-slot>a:is(:hover,:focus-visible) .sb-photo>span,.sb-title small:first-child{color:var(--amber)}
 .sb-title{display:flex;flex-direction:column;justify-content:space-between;padding:7%;font:12px monospace;text-transform:uppercase}
 .sb-title strong{font:400 min(2.45cqw,6cqh)/1.14 var(--heading);text-transform:none}
@@ -51,7 +45,7 @@
 .sb-status a{color:var(--amber);font:500 18px var(--body);text-transform:none;letter-spacing:0}
 .sb-steps button{font:22px Arial}
 @media(max-width:900px){.sb-status em{display:none}}
-@media(max-width:720px){
+@media(max-width:720px),(orientation:portrait){
  .sb{padding:4px 4px 0;height:calc(100svh - 58px);min-height:545px}
  .sb-wall{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,1fr)}
  .sb-name{font-size:min(23cqw,15cqh)}
@@ -70,8 +64,6 @@
 .sb-wall{overflow:hidden}
 .sb-title strong{text-wrap:balance}
 .sb-hip-reduction-simulator img,.sb-wall[data-fit=false] .sb-panorama[data-project="hip-reduction-simulator"] img{object-fit:contain;background:#202932}
-.sb-eye-accessories{--zoom:1.24}
-.sb-eye-accessories img{transform-origin:10% 5%}
 .sb-status button{height:36px;min-width:40px;padding:0 8px}
 @media(max-width:620px){
  .proof-strip a:last-child strong{font-size:2rem}
@@ -103,7 +95,7 @@
 .sb-detail{min-height:100svh}
 .sb-detail .site-footer,.sb-detail .experience{min-height:calc(100svh - 52px)}
 @media(prefers-reduced-motion:reduce){.sb-pause{display:none}}
-@media(max-width:720px){
+@media(max-width:720px),(orientation:portrait){
  .sb{min-height:555px}
  .sb-name{font-size:min(22cqw,10.5cqh)}
  .sb-role,.sb-nav{left:0;width:100%}
@@ -130,3 +122,29 @@ main:has(.sb-wall) + .portfolio-download{display:none}
 .sb-hip-reduction-simulator{--zoom:1.29;background:#202932}
 .sb-hip-reduction-simulator img{position:relative;top:-5%;left:2%}
 .sb-slot>a:is(:hover,:focus-visible) .sb-hip-reduction-simulator img{scale:1.31}
+/* Frame each full tile before the flap masks split it into panels. */
+.sb-japandi img{object-position:39% 63%}
+.sb-union{background:#303030;--zoom:1.15}
+.sb-union img{object-fit:contain;position:relative;top:-4%}
+.sb-visual-bridge img{object-position:39% 48%}
+.sb-sca-lab{--frame:max(183cqw,218cqh);--anchor:calc(-40.5% - 50cqw) -49%;--origin:68% 49%}
+.sb-photography img{object-position:52% 64%}
+.sb-somepen img{object-position:69% 50%}
+/* Keep slide margins, secondary panels and typography outside each crop. */
+.sb-photo:is(.sb-sca-lab,.sb-eye-accessories,.sb-watergrounds,.sb-asda,.sb-masks,.sb-nus-coop) img{
+ position:absolute;max-width:none;height:auto;width:var(--frame);
+ left:50%;top:50%;translate:var(--anchor);transform-origin:var(--origin,center)
+}
+.sb-eye-accessories{--frame:max(216cqw,218cqh);--anchor:-27% -40%;--origin:27% 40%;background:#080808}
+.sb-watergrounds{--frame:max(120cqw,182cqh);--anchor:-50% -58%}
+.sb-asda{--frame:max(158cqw,173cqh);--anchor:-36% -47%;--origin:36% 47%}
+.sb-masks{--frame:max(134cqw,184cqh);--anchor:-49% -46%}
+.sb-nus-coop{--frame:max(146cqw,214cqh);--anchor:-43% -50%}
+
+@container (aspect-ratio < 1/1){
+ .sb-eye-accessories img{--anchor:-23% -40%}
+}
+@container (aspect-ratio > 13/10){
+ .sb-union img{--zoom:1.04}
+ .sb-somepen img{--zoom:1.14;transform-origin:90% 45%}
+}

@@ -107,7 +107,7 @@ export default function Home(){
   {panel==="about"&&<BlobIntro/>}
   </div>
   <div hidden={panel!=="experience"}>
-  <section className="experience" id="experience" aria-labelledby="experience-title"><header><Label>Experience / 02</Label><h2 id="experience-title">Industry practice.</h2></header><ol><li><span>01</span><strong>SpaceLogic</strong><span>Design internship</span></li><li><span>02</span><strong>M Moser Associates</strong><span>Design internship</span></li></ol></section>
+  <section className="experience" id="experience" aria-labelledby="experience-title"><header><Label>Experience / 02</Label><h2 id="experience-title">Industry practice.</h2></header><ol><li><span>01</span><strong>SpaceLogic</strong><span>Design internship<br/>3 months</span></li><li><span>02</span><strong>M Moser Associates</strong><span>Design internship<br/>8 months</span></li></ol></section>
   </div>
   <div hidden={panel!=="press"}>
   <section className="press-feature" id="press" aria-labelledby="press-title">

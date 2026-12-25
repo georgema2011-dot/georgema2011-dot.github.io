@@ -85,7 +85,7 @@ for i,p in enumerate(projects):
     rule(y-10)
     c.linkRect('',p['id'],(36,y-8,924,y+18),relative=0,thickness=0)
     page+=1+len(p['boards'])
-text(36,71,'Design internships: SpaceLogic and M Moser Associates',11)
+text(36,71,'Design internships: SpaceLogic (3 months) and M Moser Associates (8 months)',11)
 c.showPage()
 
 for p in projects:

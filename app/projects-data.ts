@@ -47,6 +47,8 @@ export const projects: Project[] = [
     {src:"/portfolio/page-16.jpg",alt:"Crochet studio with bamboo walls and suspended wave installation",caption:"Final intervention / collective display"}]},
   { id:"union", number:"03", title:"The Union", discipline:"Public space", year:"2023", statement:"Protection without separation.", description:"An irregular canopy expands the usable seating beneath an existing tree, manages water build-up and keeps the tree as the gathering point.", facts:[
     {label:"Focus",value:"Sheltered gathering around an existing tree"},{label:"Method",value:"Canopy and concentric seating study"},{label:"Output",value:"Public-space proposal"}], boards:[
+    {src:"/projects/union/elevation.webp",alt:"White canopy curving around a tree with a standing figure for scale",caption:"The Union / Perspective elevation"},
+    {src:"/projects/union/parallel.webp",alt:"Orthographic elevation showing the canopy profile, supports and tree opening",caption:"The Union / Parallel projection"},
     {src:"/portfolio/page-19.jpg",alt:"Technical presentation of a white canopy beneath a large tree",caption:"Canopy system / public seating"}]},
   { id:"watergrounds", number:"04", title:"Watergrounds", discipline:"Play design", year:"2023", statement:"A familiar form, reimagined.", description:"A water-tower silhouette becomes a climbable landmark on a hill. Mesh climbing surfaces, wet-play elements and an elevated outlook connect the playground to park and skyline.", facts:[
     {label:"Focus",value:"Play, landmark and context"},{label:"Method",value:"Typology study and technical drawing"},{label:"Output",value:"Climbing and wet-play proposal"}], boards:[

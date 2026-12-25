@@ -26,7 +26,8 @@
 .sb-photo{overflow:hidden}
 .sb-photo img,.sb-panorama img{height:100%;width:100%;object-fit:cover}
 .sb-photo img{transition:scale .36s;scale:var(--zoom,1)}
-.sb-union,.sb-watergrounds,.sb-masks{--zoom:1.18}
+.sb-union img{object-fit:contain;background:#303030}
+.sb-watergrounds,.sb-masks{--zoom:1.18}
 .sb-asda{--zoom:1.55;transform-origin:left}
 .sb-asda img{transform-origin:15% 50%}
 .sb-somepen{--zoom:1.24}
@@ -126,3 +127,4 @@ main:has(.sb-wall) + .portfolio-download{display:none}
  .sb-photo>span{font-size:10px}
  .sb-title strong{font-size:min(2.4cqw,5cqh)}
 }
+.sb-wall[data-fit=false] .sb-panorama[data-project="union"] img{object-fit:contain;background:#303030}

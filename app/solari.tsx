@@ -9,7 +9,7 @@ import { flapStyle } from "./flap-reveal";
 const records = [
  ["japandi","Japandi Retreat","Interior"],
  ["somepen","SOMEPEN","Product"],
- ["union","The Union","Architecture","/portfolio/page-19.jpg"],
+ ["union","The Union","Architecture","/projects/union/elevation.webp"],
  ["visual-bridge","Visual Bridge","Spatial computing"],
  ["sca-lab","SCA-Lab","Interaction"],
  ["hip-reduction-simulator","Hip Reductor","Product"],
@@ -32,7 +32,7 @@ const number=(i:number)=>String(i+1).padStart(2,"0");
 function Face({view,slot}:{view:View;slot:number}){
  if(view.mode==="Focus"){
   const p=records[view.index];
-  return <span className="sb-panorama"><img src={p.src} alt=""/></span>;
+  return <span className="sb-panorama" data-project={p.id}><img src={p.src} alt=""/></span>;
  }
  if(slot>=6 && slot<=8)return <span className="sb-name">GEORGE MA</span>;
  const i=view.order[slot<6?slot:slot-3];
@@ -160,7 +160,7 @@ export function Solari({active,children}:{active:boolean;children:React.ReactNod
   </div>
   <div className="sb-console">
    <div className="sb-modes">{(["Grid","Titles"] as const).map(mode=><button onKeyDown={keys} type="button" key={mode} aria-pressed={view.mode===mode} onClick={()=>change(mode)}>{mode}</button>)}</div>
-   {focus?<div className="sb-status" aria-live="polite"><span>{number(view.index)}</span><a onKeyDown={keys} href={p.href}>{p.title} ↗</a>{!model&&<button onKeyDown={keys} aria-pressed={fit} onClick={()=>setFit(!fit)}>Fit</button>}{modelId&&<button onKeyDown={keys} aria-pressed={model} onClick={()=>setModel(!model)}>3D</button>}</div>:null}
+   {focus?<div className="sb-status" aria-live="polite"><span>{number(view.index)}</span><a onKeyDown={keys} href={p.href}>{p.title} ↗</a>{!model&&p.id!=="union"&&<button onKeyDown={keys} aria-pressed={fit} onClick={()=>setFit(!fit)}>Fit</button>}{modelId&&<button onKeyDown={keys} aria-pressed={model} onClick={()=>setModel(!model)}>3D</button>}</div>:null}
    <div className="sb-steps">
     {!focus&&<button className="sb-pause" aria-label={paused?"Resume tile movement":"Pause tile movement"} onClick={()=>setPaused(!paused)}>{paused?"▶":"Ⅱ"}</button>}
     <button className="sb-audio" onKeyDown={keys} aria-label="Board sound" title={sound?"Mute board":"Enable sound"} aria-pressed={sound} onClick={toggleSound}>
